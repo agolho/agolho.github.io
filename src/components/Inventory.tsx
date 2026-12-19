@@ -214,7 +214,7 @@ const THEME_STYLES: Record<string, { rim: string; face: string; accent: string }
     }
 };
 
-export default function Inventory() {
+export default function Inventory({ only }: { only?: "stack" | "titles" } = {}) {
     const [selectedProject, setSelectedProject] = React.useState<ProjectItem | null>(null);
 
     // Close the spec modal with Escape
@@ -231,6 +231,7 @@ export default function Inventory() {
         <section className="w-full flex flex-col gap-12">
 
             {/* Tech Stack HOUSE ADVANTAGE */}
+            {only !== "titles" && (
             <div className="w-full liquid-glass p-8 relative overflow-hidden">
                 <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4 relative z-10">
                     <div>
@@ -276,21 +277,23 @@ export default function Inventory() {
                 </div>
             </div>
 
+            )}
+
             {/* Shipped Titles VAULT */}
+            {only !== "stack" && (
             <div className="w-full liquid-glass p-8 relative">
                 <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
                     <div>
-                        <h2 className="text-4xl font-serif text-gold gold-shimmer mb-1">
-                            Recently Shipped Games
-                        </h2>
-                        <p className="text-sm font-mono text-green-400 uppercase tracking-widest flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                            99.9% Uptime Verified
+                        <h3 className="text-3xl font-serif text-gold gold-shimmer mb-1">
+                            Shipped titles
+                        </h3>
+                        <p className="text-sm font-mono text-slate-400 uppercase tracking-widest">
+                            Codenamed under NDA · tap one for what I did on it
                         </p>
                     </div>
                     <div className="text-right hidden md:block">
-                        <div className="text-xs text-slate-500 uppercase tracking-widest">Global Reach</div>
-                        <div className="text-xl font-mono text-cyan-400">10M+ Users</div>
+                        <div className="text-xs text-slate-500 uppercase tracking-widest">At Dreidel</div>
+                        <div className="text-xl font-mono text-gold">25+ titles</div>
                     </div>
                 </div>
 
@@ -378,6 +381,7 @@ export default function Inventory() {
                     </div>
                 )}
             </div>
+            )}
         </section>
     );
 }

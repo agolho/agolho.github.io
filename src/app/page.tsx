@@ -1,93 +1,83 @@
-import Link from "next/link";
-import QuestLog from "@/components/QuestLog";
-import DebugProfile from "@/components/DebugProfile";
 import JackpotFooter from "@/components/JackpotFooter";
 import Contact from "@/components/Contact";
-import SlotMachine from "@/components/SlotMachine";
 import Inventory from "@/components/Inventory";
 import GameRecall from "@/components/GameRecall";
-import Ticker from "@/components/Ticker";
 import ShaderBackground from "@/components/ShaderBackground";
+import Nav from "@/components/portfolio/Nav";
+import Hero from "@/components/portfolio/Hero";
+import Chapter from "@/components/portfolio/Chapter";
+import RecallCaseStudy from "@/components/portfolio/RecallCaseStudy";
+import RecallLab from "@/components/portfolio/RecallLab";
+import HybridWeb3 from "@/components/portfolio/HybridWeb3";
+import ShowreelChapter from "@/components/portfolio/ShowreelChapter";
+import SideProjects from "@/components/portfolio/SideProjects";
 
+// Newest and most senior work first; each chapter leads with the strongest proof that can be shown publicly.
 export default function Home() {
   return (
     <main className="flex flex-col items-center w-full min-h-screen pb-24 relative overflow-x-hidden print:block print:min-h-0 print:pb-0">
       <ShaderBackground />
-      <Ticker />
+      <Nav />
 
-      <div className="w-full max-w-4xl p-6 space-y-12 flex flex-col items-center">
+      <div className="w-full max-w-4xl p-6 space-y-20 flex flex-col items-center">
+        <Hero />
 
-        {/* Hero / Character Card */}
-        <section className="w-full liquid-glass p-8 relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <Chapter
+          id="dreidel"
+          era="2024 – now · Dreidel Interactive"
+          title="Real-money slots and game recall"
+          lede={
+            <>
+              Cabinet video slots for regulated markets in the USA and Mexico. I&apos;ve worked on 25+ titles, and I&apos;m the
+              only person at the studio who owns game recall and audit.
+            </>
+          }
+        >
+          <RecallCaseStudy />
+          <Inventory only="titles" />
+        </Chapter>
 
-          <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
-            {/* Avatar / Class Icon */}
-            <DebugProfile />
+        <Chapter
+          id="recall-lab"
+          era="Coming soon · open source"
+          title="Recall Lab"
+          lede="An original 5×3 video slot with a full recall mode, built in the open to show the engineering regulated games need, without touching anyone's NDA."
+        >
+          <RecallLab />
+        </Chapter>
 
-            <div className="flex-1 text-center md:text-left space-y-4">
-              <div>
-                <h1 className="text-4xl md:text-5xl font-bold font-serif text-slate-100 mb-2">
-                  <span className="text-gold gold-shimmer block">Game Developer</span>
-                  <span className="text-2xl md:text-3xl text-slate-400 font-sans font-normal opacity-80 block mt-1">
-                    Yusuf Bektas
-                  </span>
-                </h1>
-                <p className="text-yellow-500/80 text-lg mt-2 font-serif italic border-t border-white/10 pt-2 inline-block">
-                  Role: The House | Status: High Roller (40+ Unity Projects)
-                </p>
-              </div>
+        <Chapter
+          id="hybrid"
+          era="2023 – 2024"
+          title="Hybrid casual and Web3"
+          lede="Bigger games with longer sessions, and a WebGL games portal gated by NFT ownership."
+        >
+          <HybridWeb3 />
+        </Chapter>
 
-              <div className="text-slate-200 leading-relaxed max-w-2xl font-light text-lg md:text-xl tracking-wide">
-                Building <span className="text-gold font-bold">Game Recall</span> & <span className="text-gold font-bold">Compliance Audit</span> systems for <span className="text-gold font-bold">Cabinet Video Slots</span> at Dreidel Interactive, powered by an <span className="text-gold font-bold">AI-First</span> workflow.
-              </div>
+        <Chapter
+          id="showreel"
+          era="2022 – 2023 · On Off Games"
+          title="Hyper-casual showreel"
+          lede="Eight of the 40+ mobile projects I worked on at On Off Games: range, speed, and a lot of shipping."
+        >
+          <ShowreelChapter />
+        </Chapter>
 
-              {/* Stats Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
-                <StatBox label="Unity Projects" value="40+" />
-                <StatBox label="Engine" value="Unity" />
-                <StatBox label="Language" value="C# / TS" />
-                <StatBox label="Workflow" value="AI-First" />
-              </div>
-            </div>
-          </div>
-        </section>
+        <Chapter id="tools" era="Off the clock" title="Tools and side projects">
+          <SideProjects />
+        </Chapter>
 
-        {/* Showreel teaser */}
-        <Link href="/showreel" className="w-full liquid-glass p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 group hover:border-gold transition-all">
-          <div className="w-16 h-16 shrink-0 rounded-full bg-gold flex items-center justify-center text-black text-2xl font-bold group-hover:scale-110 transition-transform" aria-hidden="true">▶</div>
-          <div className="flex-1 text-center md:text-left">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold"><span className="text-gold">Showreel 2022–2023</span></h2>
-            <p className="text-slate-300 mt-1">Eight mobile games I developed at On Off Games, cut into one minute of live gameplay, and every one of them playable.</p>
-          </div>
-          <span className="font-mono text-xs uppercase tracking-widest text-slate-400 group-hover:text-yellow-300 transition-colors">Watch →</span>
-        </Link>
+        <div id="experience" className="w-full scroll-mt-20 space-y-12">
+          <GameRecall />
+          <Inventory only="stack" />
+        </div>
 
-        <SlotMachine />
-
-        <GameRecall />
-
-        <Inventory />
-
-        <QuestLog />
-        <Contact />
+        <div id="contact" className="w-full scroll-mt-20 flex flex-col items-center">
+          <Contact />
+        </div>
         <JackpotFooter />
       </div>
     </main>
   );
-}
-
-function StatBox({ label, value }: { label: string, value: string }) {
-  return (
-    <div className="bg-black/40 p-1 rounded border border-yellow-500/20 flex flex-col items-center justify-center transition-all hover:border-gold group relative overflow-hidden">
-      {/* Simple Casino Plaque Look */}
-      <div className="w-full h-full bg-gradient-to-b from-slate-900 to-black p-3 flex flex-col items-center justify-center rounded-[2px] relative z-10">
-        <div className="text-gold font-serif font-bold text-lg group-hover:scale-110 transition-transform">{value}</div>
-        <div className="text-[10px] text-slate-500 uppercase tracking-widest font-mono mt-1">{label}</div>
-      </div>
-
-      {/* Table Felt Highlight */}
-      <div className="absolute inset-0 bg-green-900/10 z-0" />
-    </div>
-  )
 }

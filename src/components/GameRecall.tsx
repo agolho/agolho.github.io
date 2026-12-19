@@ -77,10 +77,10 @@ export default function GameRecall() {
             <div className="flex items-end justify-between mb-8 border-b border-white/10 pb-4 gap-4">
                 <div>
                     <h2 className="text-4xl font-serif text-gold gold-shimmer mb-1">
-                        Game Recall
+                        Experience
                     </h2>
                     <p className="text-sm font-mono text-slate-500 uppercase tracking-widest">
-                        Career History // Audit Trail
+                        Career history // Audit trail
                     </p>
                 </div>
                 <div className="text-right hidden sm:block">

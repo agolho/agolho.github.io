@@ -18,23 +18,23 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Portfolio of Yusuf Bektas, game developer building game recall & compliance audit systems for cabinet video slots. 40+ Unity mobile projects, native iOS/Android, web and AI-first workflows.";
+  "Yusuf Bektas, senior Unity / C# developer. 25+ regulated real-money slot titles and sole owner of their game recall and audit at Dreidel; 40+ casual and hyper-casual games before that.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agolho.github.io"),
-  title: "Yusuf Bektas | Game Developer",
+  title: "Yusuf Bektas | Senior Unity / C# Developer",
   description,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Yusuf Bektas",
-    title: "Yusuf Bektas | Game Developer",
+    title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
     images: [{ url: "/avatarCasino.png", width: 512, height: 512, alt: "Yusuf Bektas" }],
   },
   twitter: {
     card: "summary",
-    title: "Yusuf Bektas | Game Developer",
+    title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
     images: ["/avatarCasino.png"],
   },
