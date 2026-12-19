@@ -161,7 +161,7 @@ export default function Showreel() {
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-fuchsia-500/10 via-transparent to-cyan-500/10 p-10 text-center space-y-5">
           <h2 className="text-3xl md:text-4xl font-black">Like what you see?</h2>
-          <p className="text-slate-300 max-w-xl mx-auto">I&apos;m a Unity game developer looking for my next team. The code is on GitHub, and I&apos;m happy to talk.</p>
+          <p className="text-slate-300 max-w-xl mx-auto">I&apos;m a Unity game developer looking for my next team. If you&apos;d like a closer look at how the reel is built, I&apos;m happy to walk you through it.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a href="https://www.linkedin.com/in/yusufbektas/" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-cyan-200 transition-colors">LinkedIn</a>
             <a href="https://github.com/agolho" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full border border-white/20 hover:border-white/50 font-semibold transition-colors">GitHub</a>
