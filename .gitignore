@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Unity web build of the showreel (~220 MB; play.data is over GitHub's 100 MB file limit). Built locally from GamesSoup.
+/public/games-soup/play/

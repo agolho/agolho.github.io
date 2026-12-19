@@ -41,10 +41,11 @@ export default function PlayInBrowser() {
         <div role="dialog" aria-modal="true" aria-label="Showreel, playable"
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setOpen(false)}>
-          <div className="relative h-[92vh] aspect-[9/16] max-w-full rounded-2xl overflow-hidden border border-white/15 bg-black" onClick={(e) => e.stopPropagation()}>
-            <iframe src={BUILD} title="Games Soup showreel" className="w-full h-full" allow="autoplay; fullscreen" />
+          <div className="relative h-[88vh] aspect-[9/16] max-w-full" onClick={(e) => e.stopPropagation()}>
+            <iframe src={BUILD} title="Games Soup showreel" className="w-full h-full rounded-2xl border border-white/15 bg-black" allow="autoplay; fullscreen" />
+            {/* Outside the frame: the reel's own "Skip to menu" sits in its top-right corner. */}
             <button onClick={() => setOpen(false)} aria-label="Close"
-              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 border border-white/20 text-white hover:bg-black">✕</button>
+              className="absolute -top-11 right-0 h-9 px-4 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20">Close ✕</button>
           </div>
         </div>
       )}
