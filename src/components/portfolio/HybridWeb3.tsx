@@ -17,9 +17,9 @@ const PROJECTS: Project[] = [
     },
     {
         name: "NFT-gated games portal",
-        when: "Apr – Jun 2024",
+        when: "Apr – Jun 2024 · now retired",
         kind: "Web3 · WebGL",
-        body: "A Next.js site where a Solana wallet sign-in checks NFT ownership and unlocks six Unity WebGL games, with a live leaderboard and server-status board backed by Firebase.",
+        body: "A Next.js site where a Solana wallet sign-in checks NFT ownership and unlocks six Unity WebGL games, with a live leaderboard and server-status board backed by Firebase. The site has been retired; the source is public.",
         tags: ["Next.js", "Solana wallet adapter", "Unity WebGL", "Firebase"],
         links: [{ label: "Source", href: "https://github.com/agolho/webgl-games-portal" }],
     },

@@ -2,7 +2,7 @@ import Link from "next/link";
 import DebugProfile from "@/components/DebugProfile";
 
 const STATS = [
-    { value: "25+", label: "real-money slot titles at Dreidel since June 2024" },
+    { value: "25+", label: "real-money slot titles at Dreidel since May 2024" },
     { value: "Sole owner", label: "of game recall and audit. Every title BMM-tested; many licensed and live in US casinos" },
     { value: "40+", label: "casual and hyper-casual titles shipped before that, 2022–2024" },
 ];

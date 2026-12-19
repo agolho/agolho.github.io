@@ -22,6 +22,10 @@ const STEPS = [
         v: "The replay must match the original exactly. It runs from stored round data instead of fresh random numbers, has to cover many games with different feature sets, and must hold up in a regulator's review.",
     },
     {
+        k: "Tooling",
+        v: "Alongside recall I build the testing and validation tools the team uses to check games before they go to the test lab.",
+    },
+    {
         k: "Result",
         v: "I designed and built it from scratch and I'm the only person who owns recall and audit across 25+ titles. Every title goes through BMM Labs testing; many are licensed for the USA and played in casinos across the country, and the studio also sells into Mexico.",
     },
