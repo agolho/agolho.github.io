@@ -1,0 +1,53 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// The Unity web build lives in public/games-soup/play/. Until it is there, the button falls back to the video.
+const BUILD = "/games-soup/play/index.html";
+
+export default function PlayInBrowser() {
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    fetch(BUILD, { method: "HEAD" })
+      .then((r) => setAvailable(r.ok))
+      .catch(() => setAvailable(false));
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!available) {
+    return (
+      <a href="#top" onClick={(e) => { e.preventDefault(); document.querySelector("video")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
+        className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-fuchsia-200 transition-colors">
+        ▶ Watch the reel
+      </a>
+    );
+  }
+
+  return (
+    <>
+      <button onClick={() => setOpen(true)}
+        className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-fuchsia-200 transition-colors">
+        ▶ Play it in your browser
+      </button>
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label="Showreel, playable"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setOpen(false)}>
+          <div className="relative h-[92vh] aspect-[9/16] max-w-full rounded-2xl overflow-hidden border border-white/15 bg-black" onClick={(e) => e.stopPropagation()}>
+            <iframe src={BUILD} title="Games Soup showreel" className="w-full h-full" allow="autoplay; fullscreen" />
+            <button onClick={() => setOpen(false)} aria-label="Close"
+              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 border border-white/20 text-white hover:bg-black">✕</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

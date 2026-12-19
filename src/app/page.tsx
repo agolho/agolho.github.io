@@ -1,3 +1,4 @@
+import Link from "next/link";
 import QuestLog from "@/components/QuestLog";
 import DebugProfile from "@/components/DebugProfile";
 import JackpotFooter from "@/components/JackpotFooter";
@@ -51,6 +52,16 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Showreel teaser */}
+        <Link href="/showreel" className="w-full liquid-glass p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 group hover:border-gold transition-all">
+          <div className="w-16 h-16 shrink-0 rounded-full bg-gold flex items-center justify-center text-black text-2xl font-bold group-hover:scale-110 transition-transform" aria-hidden="true">▶</div>
+          <div className="flex-1 text-center md:text-left">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold"><span className="text-gold">Showreel 2022–2023</span></h2>
+            <p className="text-slate-300 mt-1">Eight mobile games I developed at On Off Games, cut into one minute of live gameplay, and every one of them playable.</p>
+          </div>
+          <span className="font-mono text-xs uppercase tracking-widest text-slate-400 group-hover:text-yellow-300 transition-colors">Watch →</span>
+        </Link>
 
         <SlotMachine />
 
