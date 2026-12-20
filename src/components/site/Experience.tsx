@@ -57,7 +57,8 @@ export default function Experience() {
                 ))}
             </ol>
 
-            <div className="mt-14 grid md:grid-cols-[1.3fr_1fr] gap-6">
+            <div className="mt-14 grid md:grid-cols-[1.3fr_1fr] gap-6 items-start">
+                <div className="space-y-6">
                 <Card className="p-6">
                     <h3 className="text-lg font-bold mb-4">Skills</h3>
                     <dl className="space-y-4">
@@ -70,6 +71,22 @@ export default function Experience() {
                     </dl>
                 </Card>
                 <Card className="p-6">
+                    <h3 className="text-lg font-bold mb-3">Talks</h3>
+                    <ul className="space-y-3">
+                        <li>
+                            <a href="https://www.youtube.com/watch?v=a7IjUQX7YJY" target="_blank" rel="noopener noreferrer" className="group block">
+                                <span className="text-slate-200 group-hover:text-white">Make your games stand out: the magic of AI in game development</span>
+                                <span className="block text-sm text-slate-500">HIT Games Conference, Istanbul, April 2023 · speaker and stage moderator · <span className="text-cyan-300 group-hover:underline whitespace-nowrap">Watch ↗</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <span className="text-slate-200">HIT Games Conference 2024</span>
+                            <span className="block text-sm text-slate-500">Online moderator</span>
+                        </li>
+                    </ul>
+                </Card>
+                </div>
+                <Card className="p-6">
                     <h3 className="text-lg font-bold mb-4">Education</h3>
                     <ul className="space-y-3">
                         {EDUCATION.map((e) => (
@@ -78,19 +95,6 @@ export default function Experience() {
                                 <div className="text-sm text-slate-500">{e.school}</div>
                             </li>
                         ))}
-                    </ul>
-                    <h3 className="text-lg font-bold mt-8 mb-2">Talks</h3>
-                    <ul className="space-y-3">
-                        <li>
-                            <a href="https://www.youtube.com/watch?v=a7IjUQX7YJY" target="_blank" rel="noopener noreferrer" className="group block">
-                                <span className="text-slate-200 group-hover:text-white">Make your games stand out: the magic of AI in game development</span>
-                                <span className="block text-sm text-slate-500">HIT Games Conference, Istanbul, April 2023 · speaker and stage moderator · <span className="text-cyan-300 group-hover:underline">Watch ↗</span></span>
-                            </a>
-                        </li>
-                        <li>
-                            <span className="text-slate-200">HIT Games Conference 2024</span>
-                            <span className="block text-sm text-slate-500">Online moderator</span>
-                        </li>
                     </ul>
                     <h3 className="text-lg font-bold mt-8 mb-2">Languages</h3>
                     <p className="text-sm text-slate-300">{LANGUAGES}</p>
