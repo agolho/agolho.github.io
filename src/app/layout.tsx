@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Yusuf Bektas, senior Unity / C# developer. I build deterministic, testable game systems: sole owner of game recall and audit across 25+ regulated titles at Dreidel, and 40+ mobile games before that.";
+  "Yusuf Bektas, senior Unity / C# developer. I build deterministic, testable game systems: sole owner of game recall and audit across 25+ regulated titles at Dreidel, and 100+ mobile prototypes with 13 store launches before that.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agolho.github.io"),

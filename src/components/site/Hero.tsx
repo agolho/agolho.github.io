@@ -3,7 +3,6 @@ import { Glows, Gradient, pillPrimary, pillSecondary } from "./ui";
 const STATS = [
     { value: "25+", label: "regulated slot titles at Dreidel, every one tested by BMM Labs" },
     { value: "Sole owner", label: "of game recall and audit, which I designed and built from scratch" },
-    { value: "40+", label: "mobile games shipped at On Off Games, 2022 – 2024" },
 ];
 
 export default function Hero() {
@@ -11,7 +10,7 @@ export default function Hero() {
         <section id="top" className="relative w-full">
             <Glows />
             <div className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-20 pb-16">
-                <div className="grid md:grid-cols-[1.05fr_1fr] gap-12 items-center">
+                <div className="grid md:grid-cols-[1.6fr_1fr] gap-12 items-center">
                     <div className="space-y-6 text-center md:text-left">
                         <div className="flex items-center gap-3 justify-center md:justify-start">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,27 +34,23 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* Recall Lab in recall mode: the engineering, not the genre, on the first screen */}
-                    <a href="#recall-lab" aria-label="Go to Recall Lab" className="block group">
-                        <div className="rounded-2xl border border-white/15 bg-slate-900/80 overflow-hidden shadow-[0_30px_80px_-25px_rgba(34,211,238,0.45)] group-hover:-translate-y-1 transition-transform">
-                            <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 bg-black/40" aria-hidden="true">
-                                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                                <span className="ml-3 font-mono text-[11px] text-slate-500">recall-lab · round #2 · verified</span>
+                    {/* Recall Lab in recall mode, phone-shaped: reels on top, the recall panel below, looping */}
+                    <a href="#recall-lab" aria-label="Go to Recall Lab" className="block group justify-self-center md:justify-self-end w-full max-w-[300px]">
+                        <div className="rounded-[2.2rem] border border-white/20 bg-slate-900 p-2 shadow-[0_30px_80px_-25px_rgba(34,211,238,0.45)] group-hover:-translate-y-1 transition-transform">
+                            <div className="relative rounded-[1.7rem] overflow-hidden bg-black aspect-[540/992]">
+                                <video src="/recall-lab/recall-tall.mp4" poster="/recall-lab/recall-tall.jpg"
+                                    autoPlay muted loop playsInline preload="metadata"
+                                    aria-label="Recall Lab replaying a hold and spin round and a free-spins round, then catching a tampered record"
+                                    className="absolute inset-0 w-full h-full object-cover" />
                             </div>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/recall-lab/poster.jpg" width={1920} height={1080}
-                                alt="Recall Lab in recall mode: round history, round data, events and replay controls beside the reels"
-                                className="w-full aspect-video object-cover" />
                         </div>
-                        <p className="mt-3 font-mono text-xs text-slate-500 text-center md:text-left">
+                        <p className="mt-3 font-mono text-xs text-slate-500 text-center">
                             Recall Lab: every round replays exactly from its record. <span className="text-cyan-300 group-hover:underline">Play it ↓</span>
                         </p>
                     </a>
                 </div>
 
-                <dl className="grid sm:grid-cols-3 gap-4 mt-14">
+                <dl className="grid sm:grid-cols-2 gap-4 mt-14">
                     {STATS.map((s) => (
                         <div key={s.value} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                             <dt className="sr-only">{s.label}</dt>
