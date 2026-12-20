@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Archived pre-Next.js site (includes a minified Unity WebGL build).
     "legacy_backup/**",
+    // Unity WebGL builds: generated, minified loaders.
+    "public/**/Build/**",
   ]),
 ]);
 

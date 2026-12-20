@@ -3,7 +3,7 @@ import { Card } from "./ui";
 // Recall Lab: the public proof for the Dreidel recall work. Original game, code and maths; art generated with
 // Google Gemini. The player is the hero window; Play here opens the same overlay through #play-recall.
 const REPO = "https://github.com/agolho/recall-lab";
-const REPO_LIVE = false; // flip when the public repo exists; until then no source link is shown
+const REPO_LIVE = true; // public repo: github.com/agolho/recall-lab
 
 const PIPELINE = [
     { t: "Seed", s: "one per round" },
