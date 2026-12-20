@@ -39,11 +39,11 @@ const CASES: Case[] = [
         when: "2022 – 2024 · On Off Games",
         title: "100+ prototypes, 13 launches",
         problem: "A hyper- and hybrid-casual studio lives on shipping many small games quickly, testing them on real players, and keeping the winners stable and monetised.",
-        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches: Cube Tangle and Shooting Ducks, plus live-ops seasonal content and video ad creatives for Epic Hero. I led a small team of developers on Alphabet Rush as it grew into a hybrid-casual game, and was lead developer on a hybrid-casual action game.",
+        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches: Cube Tangle and Shooting Ducks, plus live-ops seasonal content and video ad creatives for Epic Hero. I led a small team of developers on Alphabet Rush as it grew into a hybrid-casual game.",
         tools:
             "Unity and C#, URP. Ad mediation with AppLovin MAX and Google Ads, analytics and attribution with GameAnalytics, Adjust and AppsFlyer, and native bridges in Swift and Kotlin/Java.",
         outcome:
-            "Games delivered through Google Play Console and App Store Connect. On PowerCat 2, a larger hybrid-casual game, I built the friendly AI agents, the fight and area-unlock systems, and restructured the gameplay code as it grew.",
+            "Games delivered through Google Play Console and App Store Connect. I was lead developer on a larger, unreleased hybrid-casual action game: I built the friendly AI agents and the fight and area-unlock systems, and restructured the gameplay code as it grew.",
         tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
         link: { label: "Open the showreel →", href: "/showreel" },
         play: { href: "/games-soup/play/index.html", size: "108 MB" },
