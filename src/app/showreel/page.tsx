@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PlayInBrowser from "./PlayInBrowser";
+import Contact from "@/components/site/Contact";
+import { Glows } from "@/components/site/ui";
 
 const description =
   "Showreel 2022–2023: eight mobile games Yusuf Bektas developed at On Off Games, cut into one minute and playable in the browser.";
@@ -46,11 +48,7 @@ export default function Showreel() {
     <main className="w-full min-h-screen bg-[#07070b] text-slate-100 overflow-x-hidden">
       {/* Hero */}
       <section className="relative w-full">
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-fuchsia-600/20 blur-[120px]" />
-          <div className="absolute top-20 -right-40 w-[32rem] h-[32rem] rounded-full bg-cyan-500/15 blur-[120px]" />
-          <div className="absolute bottom-0 left-1/3 w-[28rem] h-[28rem] rounded-full bg-amber-500/10 blur-[120px]" />
-        </div>
+        <Glows />
 
         <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-16">
           <nav className="flex items-center justify-between text-sm text-slate-400 mb-12">
@@ -157,18 +155,7 @@ export default function Showreel() {
         </div>
       </section>
 
-      {/* Contact */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-fuchsia-500/10 via-transparent to-cyan-500/10 p-10 text-center space-y-5">
-          <h2 className="text-3xl md:text-4xl font-black">Like what you see?</h2>
-          <p className="text-slate-300 max-w-xl mx-auto">I&apos;m a Unity game developer looking for my next team. If you&apos;d like a closer look at how the reel is built, I&apos;m happy to walk you through it.</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <a href="https://www.linkedin.com/in/yusufbektas/" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-cyan-200 transition-colors">LinkedIn</a>
-            <a href="https://github.com/agolho" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full border border-white/20 hover:border-white/50 font-semibold transition-colors">GitHub</a>
-            <a href="mailto:agolho@gmail.com" className="px-6 py-3 rounded-full border border-white/20 hover:border-white/50 font-semibold transition-colors">Email</a>
-          </div>
-        </div>
-      </section>
+      <Contact body="I'm a senior Unity / C# developer looking for my next team. If you'd like a closer look at how the reel is built, I'm happy to walk you through it." />
     </main>
   );
 }

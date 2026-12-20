@@ -2,270 +2,49 @@
 
 @theme {
   --font-sans: var(--font-outfit);
-  --font-serif: var(--font-playfair);
   --font-mono: var(--font-geist-mono);
 }
 
-/* Luxury Gold Gradients */
-.text-gold {
-  @apply bg-clip-text text-transparent bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-.bg-gold {
-  @apply bg-gradient-to-b from-yellow-400 via-yellow-500 to-yellow-600;
-}
-
-.border-gold {
-  border-image: linear-gradient(to bottom, #fde047, #eab308, #a16207) 1;
-}
-
-/* Shimmer animation for headers */
-@keyframes shimmer {
-  0% {
-    filter: brightness(100%);
-  }
-
-  50% {
-    filter: brightness(130%);
-  }
-
-  100% {
-    filter: brightness(100%);
-  }
-}
-
-.gold-shimmer {
-  animation: shimmer 4s infinite ease-in-out;
-}
-
-:root {
-  --background: transparent;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: transparent;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: #07070b;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Custom Animations */
-@keyframes spin-scroll {
-  0% {
-    transform: translateY(-33.333333%);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.animate-spin-scroll {
-  animation: spin-scroll 0.15s linear infinite;
-}
-
-.animate-spin-braking {
-  animation: spin-scroll 0.4s linear infinite;
-}
-
-.animate-spin-slow {
-  animation: spin 8s linear infinite;
-}
-
-.animate-spin-fast {
-  animation: spin 1.5s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Blur effect for motion */
-.motion-blur {
-  filter: blur(4px);
-}
-
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-scroll-left {
-  animation: scroll-left 20s linear infinite;
-}
-
-/* Bonus Mode Styles */
-body.bonus-mode {
-  --background: #1a0f00;
-  /* Deep gold-brown dark background */
-  --foreground: #fff5e6;
-}
-
-body.bonus-mode section {
-  border-color: #FFD700 !important;
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2) !important;
-}
-
-body.bonus-mode button:not(.bonus-exempt) {
-  background: #FFD700 !important;
-  color: #000 !important;
-  box-shadow: 0 0 20px #FFD700 !important;
-}
-
-body.bonus-mode .text-indigo-400,
-body.bonus-mode .text-purple-400,
-body.bonus-mode .text-slate-200 {
-  color: #FFD700 !important;
-  text-shadow: 0 0 5px #FFD700;
-}
-
-body.bonus-mode .bg-slate-900\/50,
-body.bonus-mode .bg-slate-900\/40,
-body.bonus-mode .bg-slate-900\/30,
-body.bonus-mode .bg-slate-950\/50 {
-  background-color: rgba(50, 40, 0, 0.7) !important;
-  border-color: #FFA500 !important;
-}
-
-@keyframes pulse-gold {
-
-  0%,
-  100% {
-    box-shadow: 0 0 10px #FFD700;
-  }
-
-  50% {
-    box-shadow: 0 0 25px #FFD700, 0 0 10px #FFA500;
-  }
-}
-
-.animate-pulse-gold {
-  animation: pulse-gold 2s infinite;
+  background: #07070b;
+  color: #f1f5f9;
 }
 
 /* Keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid #67e8f9;
   outline-offset: 3px;
 }
 
-/* Respect reduced-motion: stop decorative loops (shaders pause themselves in JS) */
 @media (prefers-reduced-motion: reduce) {
-  .gold-shimmer,
-  .animate-scroll-left,
-  .animate-spin-slow,
-  .animate-spin-fast,
-  .animate-pulse,
-  .animate-bounce,
-  .animate-pulse-gold {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
   }
 
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
   }
-}
-
-/* Liquid Glass Aesthetic */
-/* High Roller Liquid Glass */
-.liquid-glass {
-  background: rgba(4, 16, 8, 0.98);
-  /* Almost solid, very deep Poker Green */
-  backdrop-filter: blur(24px) saturate(110%);
-  -webkit-backdrop-filter: blur(24px) saturate(110%);
-  border: 1px solid rgba(255, 215, 0, 0.2);
-  /* Defined gold rim */
-  box-shadow:
-    0 12px 40px 0 rgba(0, 0, 0, 0.9),
-    inset 0 0 0 1px rgba(255, 215, 0, 0.05),
-    inset 0 0 80px 20px rgba(0, 0, 0, 0.8);
-  /* Heavy vignette */
-  border-radius: 1rem;
 }
 
 @media print {
-
-  /* Global Resets */
-  body,
-  html {
+  html,
+  body {
     background: white !important;
     color: black !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 
-  /* Hide Backgrounds & Effects */
-  .liquid-glass,
-  .bg-slate-900,
-  .bg-black,
-  video,
-  canvas,
-  .fixed {
-    background: none !important;
-    box-shadow: none !important;
-    border: none !important;
-    backdrop-filter: none !important;
-    position: static !important;
-  }
-
-  /* Specific Hides */
-  .no-print,
-  button:not(.print-visible),
-  /* Hide all buttons unless marked */
-  .animate-spin-slow,
-  /* Hide animations */
-  .gold-shimmer,
   nav,
-  /* Assuming there is a nav, if not, no harm */
-  footer,
-  .ticker-wrap,
-  /* Hide scrolling ticker */
-  video
-
-  /* Hide background video/shader */
-    {
+  video,
+  iframe,
+  [aria-hidden="true"] {
     display: none !important;
-  }
-
-  /* Text Contrast */
-  h1,
-  h2,
-  h3,
-  p,
-  span,
-  div {
-    color: black !important;
-    text-shadow: none !important;
-  }
-
-  .text-gold,
-  .text-slate-300,
-  .text-slate-400,
-  .text-yellow-400 {
-    color: black !important;
-    background: none !important;
-    -webkit-text-fill-color: black !important;
   }
 }

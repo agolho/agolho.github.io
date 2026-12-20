@@ -1,0 +1,101 @@
+import { Card, Section, Tags } from "./ui";
+
+type Case = {
+    id: string;
+    when: string;
+    title: string;
+    problem: string;
+    role: string;
+    tools: string;
+    outcome: string;
+    tags: string[];
+    note?: string;
+    link?: { label: string; href: string };
+};
+
+// Written in Problem, Role, Tools, Outcome form. Dreidel game titles stay out (NDA).
+const CASES: Case[] = [
+    {
+        id: "recall",
+        when: "2024 – now · Dreidel Interactive",
+        title: "Game recall for regulated slots",
+        problem:
+            "Regulated real-money slots must let operators and regulators review any past round exactly as it happened. The old recall was static screens of text and simple slot diagrams, so it was hard to tell what had happened once bonuses and features were involved.",
+        role: "Designed and built a new recall from scratch. I'm the only person at the studio who owns recall and audit.",
+        tools:
+            "Unity and C#. A layer on top of the live game that reuses the game's own prefabs through overrides, so each new title plugs in with only game-specific fits. It replays from stored round data instead of fresh random numbers.",
+        outcome:
+            "The round itself replays: reels spin, bonuses trigger and features switch on in the same order, with the same effects on neighbouring symbols, beside an information panel and playback controls. It covers 25+ titles, every one tested by BMM Labs. Many are licensed in the USA and played in casinos across the country, and the studio also sells into Mexico.",
+        note: "Alongside recall I build the testing and validation tools the team uses before games go to the test lab. My first game at Dreidel, built end to end, became one of the studio's best sellers of 2024.",
+        tags: ["Unity", "C#", "Deterministic replay", "Regulated gaming", "Editor tooling"],
+    },
+    {
+        id: "mobile",
+        when: "2022 – 2024 · On Off Games",
+        title: "40+ mobile games, shipped fast",
+        problem: "A hyper- and hybrid-casual studio lives on shipping many small games quickly, testing them on real players, and keeping the winners stable and monetised.",
+        role: "Game developer leading development and technical architecture on 40+ Unity projects across hybrid-casual, puzzle and idle arcade.",
+        tools:
+            "Unity and C#, URP. Ad mediation with AppLovin MAX and Google Ads, analytics and attribution with GameAnalytics, Adjust and AppsFlyer, and native bridges in Swift and Kotlin/Java.",
+        outcome:
+            "Games delivered through Google Play Console and App Store Connect. On PowerCat 2, a larger hybrid-casual game, I built the friendly AI agents, the fight and area-unlock systems, and restructured the gameplay code as it grew.",
+        tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
+        link: { label: "Watch eight of them in the showreel", href: "/showreel" },
+    },
+    {
+        id: "portal",
+        when: "2024 · personal project, now retired",
+        title: "WebGL games portal",
+        problem: "Six Unity games needed one home on the web, open only to holders of a set of NFTs, with a shared leaderboard.",
+        role: "Built the site, the wallet sign-in and ownership checks, and the Unity WebGL integration.",
+        tools: "Next.js, Solana wallet adapter for sign-in and ownership checks, Unity WebGL builds embedded in the site, Firebase for the live leaderboard and server-status board.",
+        outcome: "A live portal with six playable games and a shared leaderboard. The site has since been retired, and the source is public.",
+        tags: ["Next.js", "TypeScript", "Unity WebGL", "Firebase", "Solana"],
+        link: { label: "Source on GitHub ↗", href: "https://github.com/agolho/webgl-games-portal" },
+    },
+];
+
+const ROWS: { k: keyof Pick<Case, "problem" | "role" | "tools" | "outcome">; label: string }[] = [
+    { k: "problem", label: "Problem" },
+    { k: "role", label: "My role" },
+    { k: "tools", label: "How" },
+    { k: "outcome", label: "Outcome" },
+];
+
+export default function Work() {
+    return (
+        <Section id="work" label="Selected work" title="What I've built" aside="Newest first">
+            <div className="space-y-6">
+                {CASES.map((c) => (
+                    <Card key={c.id} className="p-6 md:p-8">
+                        <article aria-labelledby={`case-${c.id}`}>
+                            <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
+                            <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
+                            <dl className="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-5">
+                                {ROWS.map((r) => (
+                                    <div key={r.k}>
+                                        <dt className="font-mono text-xs uppercase tracking-widest text-cyan-300/80">{r.label}</dt>
+                                        <dd className="mt-1.5 text-slate-300 leading-relaxed">{c[r.k]}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                            {c.note && <p className="mt-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-5">{c.note}</p>}
+                            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                                <Tags items={c.tags} />
+                                {c.link && (
+                                    <a
+                                        href={c.link.href}
+                                        {...(c.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                                        className="text-sm font-semibold text-cyan-300 hover:underline"
+                                    >
+                                        {c.link.label}
+                                    </a>
+                                )}
+                            </div>
+                        </article>
+                    </Card>
+                ))}
+            </div>
+        </Section>
+    );
+}

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Outfit, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
   subsets: ["latin"],
 });
 
@@ -18,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Yusuf Bektas, senior Unity / C# developer. 25+ regulated real-money slot titles and sole owner of their game recall and audit at Dreidel; 40+ casual and hyper-casual games before that.";
+  "Yusuf Bektas, senior Unity / C# developer. I build deterministic, testable game systems: sole owner of game recall and audit across 25+ regulated titles at Dreidel, and 40+ mobile games before that.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agolho.github.io"),
@@ -30,16 +25,16 @@ export const metadata: Metadata = {
     siteName: "Yusuf Bektas",
     title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
-    images: [{ url: "/avatarCasino.png", width: 512, height: 512, alt: "Yusuf Bektas" }],
+    images: [{ url: "/avatar.png", width: 512, height: 512, alt: "Yusuf Bektas" }],
   },
   twitter: {
     card: "summary",
     title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
-    images: ["/avatarCasino.png"],
+    images: ["/avatar.png"],
   },
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠️</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070b'/><text x='50' y='66' font-family='Arial,sans-serif' font-weight='900' font-size='46' text-anchor='middle' fill='white'>YB</text></svg>",
   },
 };
 
@@ -51,11 +46,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.variable} ${geistMono.variable} ${playfair.variable} antialiased bg-slate-950 text-slate-100 font-sans`}
+        className={`${outfit.variable} ${geistMono.variable} antialiased bg-[#07070b] text-slate-100 font-sans`}
       >
-        <div className="min-h-screen flex flex-col items-center">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );
