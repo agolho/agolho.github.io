@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 // The hero's wide Recall Lab window: a 16:9 loop, edge to edge in a thin-bordered frame, with the four
 // beats underneath. The active beat follows video.currentTime.
-// Until the wide loop exists, VIDEO is null and the window shows the 16:9 poster only.
-const VIDEO: string | null = null; // "/recall-lab/recall-wide.mp4"
-const POSTER = "/recall-lab/poster.jpg"; // swap for "/recall-lab/recall-wide.jpg" with the video
+// If VIDEO is null the window shows the poster only.
+const VIDEO: string | null = "/recall-lab/recall-wide.mp4";
+const POSTER = "/recall-lab/recall-wide.jpg";
 
-// `at` = second in the loop where each beat starts. Placeholders until the recording's timestamps arrive.
+// `at` = second in the 29.6 s loop where each beat starts (from the recording).
 const STEPS = [
-    { n: 1, label: "Play", at: 0 },
-    { n: 2, label: "Replay from the record", at: 10 },
-    { n: 3, label: "Verify the hash chain", at: 20 },
-    { n: 4, label: "Tamper → chain breaks", at: 30 },
+    { n: 1, label: "Play", at: 0.4 },
+    { n: 2, label: "Replay from the record", at: 11.4 },
+    { n: 3, label: "Verify the hash chain", at: 20.9 },
+    { n: 4, label: "Tamper → chain breaks", at: 24.2 },
 ];
 
 export default function RecallWindow() {
