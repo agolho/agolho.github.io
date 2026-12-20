@@ -33,7 +33,7 @@ export default function Hero() {
                 </div>
 
                 <p className="mt-8 text-center md:text-left font-mono text-xs md:text-sm uppercase tracking-widest text-slate-400">
-                    25+ regulated slot titles <span className="text-slate-600">·</span> every one BMM-tested <span className="text-slate-600">·</span> sole owner of recall and audit
+                    25+ regulated slot titles <span className="text-slate-600">·</span> every one lab-certified <span className="text-slate-600">·</span> sole owner of recall and audit
                 </p>
             </div>
         </section>

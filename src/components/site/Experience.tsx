@@ -7,19 +7,25 @@ const ROLES = [
         when: "May 2024 – now",
         role: "Frontend Developer (Game Systems)",
         company: "Dreidel Interactive",
-        line: "Video slots for casino cabinets. I designed and own game recall and audit across 25+ BMM-tested titles, and build the team's pre-lab testing tools.",
+        line: "Video slots for casino cabinets. I designed and own game recall and audit across 25+ lab-certified titles, and build the team's pre-lab testing tools.",
     },
     {
         when: "Apr 2022 – May 2024",
         role: "Game Developer",
         company: "On Off Games",
-        line: "Hyper- and hybrid-casual mobile games in Unity: 100+ prototypes, 10 soft launches, 3 global launches, with ads, analytics and native bridges.",
+        line: "Hyper- and hybrid-casual mobile games in Unity: 100+ prototypes, 10 soft launches, 3 global launches, with ads, analytics and native bridges. Led small dev teams on two hybrid-casual games.",
     },
     {
-        when: "Before 2022",
-        role: "Indie developer and freelancer",
+        when: "2019 – 2022",
+        role: "English Teacher (ESL)",
+        company: "Ministry of National Education, Türkiye",
+        line: "Taught English in state schools and kept classrooms of teenagers engaged. Explaining hard things simply is the part I still use, mentoring engineers and walking test labs through recall.",
+    },
+    {
+        when: "2014 – 2018",
+        role: "Freelance developer, alongside university",
         company: "Self-employed",
-        line: "Unity games on Google Play and the App Store (first release in 2016), and websites for local businesses.",
+        line: "Websites and small calculation tools for local businesses. Taught myself Unity 5 and published my first game on Google Play in 2016.",
     },
 ];
 

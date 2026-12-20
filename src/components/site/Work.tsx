@@ -25,13 +25,13 @@ const CASES: Case[] = [
         when: "2024 – now · Dreidel Interactive",
         title: "Game recall for regulated slots",
         problem:
-            "Regulated real-money slots must let operators and regulators review any past round exactly as it happened. The old recall was static screens of text and simple slot diagrams, so it was hard to tell what had happened once bonuses and features were involved.",
+            "Dreidel builds its slot cabinets, hardware and software in house, and the trade press calls it Mexico's leading land-based slot machine provider; many of its titles are also licensed in the USA. Regulated real-money slots must let operators and regulators review any past round exactly as it happened. The old recall was static screens of text and simple slot diagrams, so it was hard to tell what had happened once bonuses and features were involved.",
         role: "Designed and built a new recall from scratch. I'm the only person at the studio who owns recall and audit.",
         tools:
             "Unity and C#. A layer on top of the live game that reuses the game's own prefabs through overrides, so each new title plugs in with only game-specific fits. It replays from stored round data instead of fresh random numbers.",
         outcome:
-            "The round itself replays: reels spin, bonuses trigger and features switch on in the same order, with the same effects on neighbouring symbols, beside an information panel and playback controls. It covers 25+ titles, every one tested by BMM Labs. Many are licensed in the USA and played in casinos across the country, and the studio also sells into Mexico.",
-        note: "Alongside recall I build the testing and validation tools the team uses before games go to the test lab. My first game at Dreidel, built end to end, became one of the studio's best sellers of 2024.",
+            "The round itself replays: reels spin, bonuses trigger and features switch on in the same order, with the same effects on neighbouring symbols, beside an information panel and playback controls. Recall went from static info screens to a game within the game. It covers 25+ titles, and every one passed lab certification (BMM Labs or Mexican floor testing). My engine upgrade and audit refactor cut bugs sharply and made the build-to-certification process more than 50% more efficient.",
+        note: "Recall is built inside the normal development cycle, not bolted on afterwards, at a pace of about 3 new games every 2 months. Alongside it I build the testing and validation tools the team uses before games go to the test lab. My first game at Dreidel, built end to end, became one of the studio's best sellers of 2024.",
         tags: ["Unity", "C#", "Deterministic replay", "Regulated gaming", "Editor tooling"],
     },
     {
@@ -39,7 +39,7 @@ const CASES: Case[] = [
         when: "2022 – 2024 · On Off Games",
         title: "100+ prototypes, 13 launches",
         problem: "A hyper- and hybrid-casual studio lives on shipping many small games quickly, testing them on real players, and keeping the winners stable and monetised.",
-        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches (Epic Hero, Cube Tangle, Shooting Ducks).",
+        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches: Cube Tangle and Shooting Ducks, plus live-ops seasonal content and video ad creatives for Epic Hero. I led a small team of developers on Alphabet Rush as it grew into a hybrid-casual game, and was lead developer on a hybrid-casual action game.",
         tools:
             "Unity and C#, URP. Ad mediation with AppLovin MAX and Google Ads, analytics and attribution with GameAnalytics, Adjust and AppsFlyer, and native bridges in Swift and Kotlin/Java.",
         outcome:
