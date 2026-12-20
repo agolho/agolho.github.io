@@ -39,7 +39,7 @@ const CASES: Case[] = [
         when: "2022 – 2024 · On Off Games",
         title: "100+ prototypes, 13 launches",
         problem: "A hyper- and hybrid-casual studio lives on shipping many small games quickly, testing them on real players, and keeping the winners stable and monetised.",
-        role: "Game developer leading development and technical architecture on 40+ Unity projects across hybrid-casual, puzzle and idle arcade: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches (Epic Hero, Cube Tangle, Shooting Ducks).",
+        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches (Epic Hero, Cube Tangle, Shooting Ducks).",
         tools:
             "Unity and C#, URP. Ad mediation with AppLovin MAX and Google Ads, analytics and attribution with GameAnalytics, Adjust and AppsFlyer, and native bridges in Swift and Kotlin/Java.",
         outcome:
