@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, Section, Tags } from "./ui";
+import { Card, GitHubPill, Section, Tags, pillSmPrimary } from "./ui";
 import RecallLab from "./RecallLab";
 
 type Case = {
@@ -13,6 +13,8 @@ type Case = {
     tags: string[];
     note?: string;
     link?: { label: string; href: string };
+    play?: { href: string; size: string };
+    repo?: string;
     reel?: boolean;
 };
 
@@ -44,6 +46,8 @@ const CASES: Case[] = [
             "Games delivered through Google Play Console and App Store Connect. On PowerCat 2, a larger hybrid-casual game, I built the friendly AI agents, the fight and area-unlock systems, and restructured the gameplay code as it grew.",
         tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
         link: { label: "Open the showreel →", href: "/showreel" },
+        play: { href: "/games-soup/play/index.html", size: "108 MB" },
+        repo: "https://github.com/agolho/hypercasual-showreel",
         reel: true,
     },
     {
@@ -55,7 +59,7 @@ const CASES: Case[] = [
         tools: "Next.js, Solana wallet adapter for sign-in and ownership checks, Unity WebGL builds embedded in the site, Firebase for the live leaderboard and server-status board.",
         outcome: "A live portal with six playable games and a shared leaderboard. The site has since been retired, and the source is public.",
         tags: ["Next.js", "TypeScript", "Unity WebGL", "Firebase", "Solana"],
-        link: { label: "Source on GitHub ↗", href: "https://github.com/agolho/webgl-games-portal" },
+        repo: "https://github.com/agolho/webgl-games-portal",
     },
 ];
 
@@ -102,8 +106,22 @@ export default function Work() {
                     <div key={c.id} className="space-y-6">
                     <Card className="p-6 md:p-8">
                         <article aria-labelledby={`case-${c.id}`}>
-                            <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
-                            <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
+                            <div className="flex flex-wrap items-start justify-between gap-4">
+                                <div>
+                                    <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
+                                    <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
+                                </div>
+                                {(c.play || c.repo) && (
+                                    <div className="flex flex-wrap gap-2">
+                                        {c.play && (
+                                            <a href={c.play.href} target="_blank" rel="noopener noreferrer" className={pillSmPrimary}>
+                                                ▶ Play <span className="font-normal opacity-60 text-sm">· {c.play.size}</span>
+                                            </a>
+                                        )}
+                                        {c.repo && <GitHubPill href={c.repo} />}
+                                    </div>
+                                )}
+                            </div>
                             <dl className="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-5">
                                 {ROWS.map((r) => (
                                     <div key={r.k}>

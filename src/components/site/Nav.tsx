@@ -1,3 +1,4 @@
+import { GitHubMark } from "./ui";
 const LINKS = [
     { href: "#work", label: "Work" },
     { href: "#recall-lab", label: "Recall Lab" },
@@ -18,8 +19,12 @@ export default function Nav() {
                         </li>
                     ))}
                 </ul>
+                <a href="https://github.com/agolho" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    className="ml-auto shrink-0 hidden sm:inline-flex p-1.5 text-slate-300 hover:text-white transition-colors">
+                    <GitHubMark className="w-5 h-5" />
+                </a>
                 <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-                    className="ml-auto shrink-0 hidden sm:inline-flex px-4 py-1.5 rounded-full bg-white text-black font-bold hover:bg-cyan-200 transition-colors">
+                    className="ml-2 shrink-0 hidden sm:inline-flex px-4 py-1.5 rounded-full bg-white text-black font-bold hover:bg-cyan-200 transition-colors">
                     CV
                 </a>
             </div>

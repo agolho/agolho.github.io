@@ -1,4 +1,4 @@
-import { Card } from "./ui";
+import { Card, GitHubPill, pillSmPrimary } from "./ui";
 
 // Recall Lab: the public proof for the Dreidel recall work. Original game, code and maths; art generated with
 // Google Gemini. The player is the hero window; Play here opens the same overlay through #play-recall.
@@ -32,9 +32,12 @@ export default function RecallLab() {
                             round is stored as a record and replayed from it, so a replay can&apos;t drift from what the player saw.
                         </p>
                     </div>
-                    <a href="#play-recall" className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold hover:bg-cyan-200 transition-colors">
-                        ▶ Play <span className="font-normal opacity-60 text-sm">· 15 MB</span>
-                    </a>
+                    <div className="flex flex-wrap gap-2">
+                        <a href="#play-recall" className={pillSmPrimary}>
+                            ▶ Play <span className="font-normal opacity-60 text-sm">· 15 MB</span>
+                        </a>
+                        {REPO_LIVE && <GitHubPill href={REPO} />}
+                    </div>
                 </div>
 
                 <ol className="mt-6 flex flex-col md:flex-row items-stretch" aria-label="How a round is recorded and replayed">
@@ -70,9 +73,6 @@ export default function RecallLab() {
                 </dl>
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                    {REPO_LIVE && (
-                        <a href={REPO} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:underline">Source on GitHub ↗</a>
-                    )}
                     <span className="text-slate-500">Built from scratch. Symbol and background art generated with Google Gemini. No employer code or assets.</span>
                 </div>
             </article>
