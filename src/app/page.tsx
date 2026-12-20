@@ -39,7 +39,7 @@ export default function Home() {
 
         <Chapter
           id="recall-lab"
-          era="Coming soon · open source"
+          era="Playable demo · source coming soon"
           title="Recall Lab"
           lede="An original 5×3 video slot with a full recall mode, built in the open to show the engineering regulated games need, without touching anyone's NDA."
         >

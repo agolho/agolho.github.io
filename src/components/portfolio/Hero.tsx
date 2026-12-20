@@ -30,7 +30,7 @@ export default function Hero() {
 
                     <div className="flex flex-wrap justify-center md:justify-start gap-3">
                         <a href="#recall-lab" className="px-5 py-2.5 rounded-full bg-gold text-black font-bold hover:brightness-110 transition">
-                            Recall Lab <span className="font-normal opacity-70">· coming soon</span>
+                            ▶ Play Recall Lab
                         </a>
                         <Link href="/showreel" className="px-5 py-2.5 rounded-full border border-yellow-500/50 text-yellow-300 hover:bg-yellow-500/10 transition">
                             ▶ Watch the showreel
