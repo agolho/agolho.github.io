@@ -1,7 +1,7 @@
 const LINKS = [
-    { href: "#recall-lab", label: "Recall Lab" },
     { href: "#work", label: "Work" },
-    { href: "#showreel", label: "Showreel" },
+    { href: "#recall-lab", label: "Recall Lab" },
+    { href: "/showreel", label: "Showreel" },
     { href: "#experience", label: "Experience" },
     { href: "#contact", label: "Contact" },
 ];

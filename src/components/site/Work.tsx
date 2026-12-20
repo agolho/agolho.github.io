@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Card, Section, Tags } from "./ui";
+import RecallLab from "./RecallLab";
 
 type Case = {
     id: string;
@@ -11,6 +13,7 @@ type Case = {
     tags: string[];
     note?: string;
     link?: { label: string; href: string };
+    reel?: boolean;
 };
 
 // Written in Problem, Role, Tools, Outcome form. Dreidel game titles stay out (NDA).
@@ -40,7 +43,8 @@ const CASES: Case[] = [
         outcome:
             "Games delivered through Google Play Console and App Store Connect. On PowerCat 2, a larger hybrid-casual game, I built the friendly AI agents, the fight and area-unlock systems, and restructured the gameplay code as it grew.",
         tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
-        link: { label: "Watch six of them in the showreel", href: "/showreel" },
+        link: { label: "Open the showreel →", href: "/showreel" },
+        reel: true,
     },
     {
         id: "portal",
@@ -55,6 +59,34 @@ const CASES: Case[] = [
     },
 ];
 
+// The six games in the showreel, in reel order (Games Soup, Assets/Editor/ReelSetup.cs).
+const REEL = [
+    { id: "alphabet", name: "Alphabet Rush" },
+    { id: "guitar", name: "Guitar Hi Rush" },
+    { id: "seesaw", name: "Seesaw Idle 3D" },
+    { id: "toycar", name: "Toy Car Run" },
+    { id: "medusa", name: "Medusa Action Master" },
+    { id: "dragon", name: "Dragon Action Master" },
+];
+
+function Reel() {
+    return (
+        <Link href="/showreel" className="group mt-6 block" aria-label="Open the showreel: six of these games in one minute of live gameplay">
+            <ul className="grid grid-cols-3 md:grid-cols-6 gap-3">
+                {REEL.map((p, i) => (
+                    <li key={p.id} className="aspect-[9/14] overflow-hidden rounded-xl border border-white/10 bg-slate-900 group-hover:border-white/25 transition-colors">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/games-soup/posters/${p.id}.jpg`} alt={p.name} loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            style={{ transitionDelay: `${i * 30}ms` }} />
+                    </li>
+                ))}
+            </ul>
+            <p className="mt-3 text-sm text-slate-400">Showreel: six of these games cut into one minute of live gameplay, each one playable in the browser.</p>
+        </Link>
+    );
+}
+
 const ROWS: { k: keyof Pick<Case, "problem" | "role" | "tools" | "outcome">; label: string }[] = [
     { k: "problem", label: "Problem" },
     { k: "role", label: "My role" },
@@ -67,7 +99,8 @@ export default function Work() {
         <Section id="work" label="Selected work" title="What I've built" aside="Newest first">
             <div className="space-y-6">
                 {CASES.map((c) => (
-                    <Card key={c.id} className="p-6 md:p-8">
+                    <div key={c.id} className="space-y-6">
+                    <Card className="p-6 md:p-8">
                         <article aria-labelledby={`case-${c.id}`}>
                             <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
                             <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
@@ -79,6 +112,7 @@ export default function Work() {
                                     </div>
                                 ))}
                             </dl>
+                            {c.reel && <Reel />}
                             {c.note && <p className="mt-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-5">{c.note}</p>}
                             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                                 <Tags items={c.tags} />
@@ -94,6 +128,8 @@ export default function Work() {
                             </div>
                         </article>
                     </Card>
+                    {c.id === "recall" && <RecallLab />}
+                    </div>
                 ))}
             </div>
         </Section>

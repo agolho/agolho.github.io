@@ -1,55 +1,39 @@
 import { Glows, Gradient, pillPrimary, pillSecondary } from "./ui";
 import RecallWindow from "./RecallWindow";
 
-const STATS = [
-    { value: "25+", label: "regulated slot titles at Dreidel, every one tested by BMM Labs" },
-    { value: "Sole owner", label: "of game recall and audit, which I designed and built from scratch" },
-    { value: "Speaker", label: "HIT Games Conference, Istanbul: a talk on AI in game development (2023), moderating in 2024" },
-];
-
 export default function Hero() {
     return (
         <section id="top" className="relative w-full">
             <Glows />
             <div className="relative max-w-6xl mx-auto px-6 pt-14 md:pt-20 pb-16">
-                    <div className="space-y-6 text-center md:text-left max-w-4xl">
-                        <div className="flex items-center gap-3 justify-center md:justify-start">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/avatar.png" alt="Yusuf Bektas" width={44} height={44} className="w-11 h-11 rounded-full object-cover border border-white/20" />
-                            <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/80 text-left">
-                                Yusuf Bektas
-                                <span className="block text-slate-400 tracking-[0.2em]">Senior Unity / C# developer</span>
-                            </p>
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.02]">
-                            I build <Gradient>deterministic, testable</Gradient> game systems, and ship them at volume.
-                        </h1>
-                        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto md:mx-0 leading-relaxed">
-                            Unity and C# across mobile, WebGL and casino cabinets. Right now I own the game recall
-                            that replays any past round of a real-money slot exactly as it was played, for operators and regulators.
+                <div className="space-y-6 text-center md:text-left max-w-4xl">
+                    <div className="flex items-center gap-3 justify-center md:justify-start">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/avatar.png" alt="Yusuf Bektas" width={44} height={44} className="w-11 h-11 rounded-full object-cover border border-white/20" />
+                        <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/80 text-left">
+                            Yusuf Bektas
+                            <span className="block text-slate-400 tracking-[0.2em]">Senior Unity / C# developer</span>
                         </p>
-                        <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
-                            <a href="#play-recall" className={pillPrimary}>▶ Try Recall Lab</a>
-                            <a href="#work" className={pillSecondary}>See my work</a>
-                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={pillSecondary}>CV (PDF)</a>
-                        </div>
                     </div>
+                    <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.02]">
+                        I build <Gradient>deterministic, testable</Gradient> game systems, and ship them at volume.
+                    </h1>
+                    <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+                        Right now I own the game recall that replays any past round of a real-money slot exactly as it was played.
+                    </p>
+                    <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
+                        <a href="#play-recall" className={pillPrimary}>▶ Try Recall Lab</a>
+                        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={pillSecondary}>CV (PDF)</a>
+                    </div>
+                </div>
 
                 <div className="mt-12">
                     <RecallWindow />
                 </div>
 
-                <dl className="grid sm:grid-cols-3 gap-4 mt-14">
-                    {STATS.map((s) => (
-                        <div key={s.value} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                            <dt className="sr-only">{s.label}</dt>
-                            <dd>
-                                <div className="text-3xl font-black">{s.value}</div>
-                                <div className="text-sm text-slate-400 mt-1 leading-snug">{s.label}</div>
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
+                <p className="mt-8 text-center md:text-left font-mono text-xs md:text-sm uppercase tracking-widest text-slate-400">
+                    25+ regulated slot titles <span className="text-slate-600">·</span> every one BMM-tested <span className="text-slate-600">·</span> sole owner of recall and audit
+                </p>
             </div>
         </section>
     );
