@@ -6,11 +6,12 @@ const POSTERS = [
     { id: "alphabet", name: "Alphabet Rush" },
     { id: "guitar", name: "Guitar Hi Rush" },
     { id: "seesaw", name: "Seesaw Idle 3D" },
-    { id: "printer", name: "Idle 3D Printer" },
-    { id: "rowing", name: "Rowing Master" },
     { id: "toycar", name: "Toy Car Run" },
     { id: "medusa", name: "Medusa Action Master" },
     { id: "dragon", name: "Dragon Action Master" },
+    // Not in the reel any more, but still my games from those years.
+    { id: "printer", name: "Idle 3D Printer" },
+    { id: "rowing", name: "Rowing Master" },
 ];
 
 export default function ShowreelStrip() {
@@ -20,7 +21,7 @@ export default function ShowreelStrip() {
             label="2022 – 2023 · On Off Games"
             title="Showreel"
             aside={<Link href="/showreel" className="hover:text-white transition-colors">Open the showreel →</Link>}
-            lede="Eight of the mobile games I developed, cut into one minute of live gameplay. It runs as a single Unity 6 project with each game in its own assembly, played by a small bot, and every game in it is playable in the browser."
+            lede="Six of the mobile games I developed, cut into one minute of live gameplay, plus two more from the same years. The reel runs as a single Unity 6 project with each game in its own assembly, played by a small bot, and every game in it is playable in the browser."
         >
             <Link href="/showreel" className="group block" aria-label="Open the showreel">
                 <ul className="grid grid-cols-4 md:grid-cols-8 gap-3">

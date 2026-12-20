@@ -5,7 +5,7 @@ import Contact from "@/components/site/Contact";
 import { Glows } from "@/components/site/ui";
 
 const description =
-  "Showreel 2022–2023: eight mobile games Yusuf Bektas developed at On Off Games, cut into one minute and playable in the browser.";
+  "Showreel 2022–2023: six mobile games Yusuf Bektas developed at On Off Games, cut into one minute and playable in the browser.";
 
 export const metadata: Metadata = {
   title: "Showreel 2022–2023 | Yusuf Bektas",
@@ -29,18 +29,20 @@ type Game = {
   to: string;
   tilt: number;
   font: string;
+  inReel?: false;
 };
 
 // Same order, dates and title colours as the reel itself (Assets/Editor/ReelSetup.cs in Games Soup).
+// Idle 3D Printer and Rowing Master were cut from the reel and the playable build but stay on the page.
 const GAMES: Game[] = [
   { id: "alphabet", name: "Alphabet Rush", date: "April 2023", pitch: "Swipe a letter crew through gates and merge them into bigger letters before the wall.", tags: ["Runner", "Merge", "Built-in RP"], from: "#ffe040", to: "#ff6b1a", tilt: -5, font: "font-black" },
   { id: "guitar", name: "Guitar Hi Rush", date: "August 2023", pitch: "Strum on the beat to charge a solo, then turn the solo into a guitar fight with robots.", tags: ["Rhythm", "Combat", "URP"], from: "#ff59c7", to: "#7a33ff", tilt: 4, font: "font-black italic uppercase" },
   { id: "seesaw", name: "Seesaw Idle 3D", date: "July 2022", pitch: "Launch a ragdoll off a seesaw across a city, through traffic, and count every broken bone.", tags: ["Physics", "Ragdoll", "Idle"], from: "#ffffff", to: "#66c7ff", tilt: -3, font: "font-black" },
-  { id: "printer", name: "Idle 3D Printer", date: "January 2023", pitch: "Tap a 3D printer through each layer, then knock the supports off the finished model.", tags: ["Idle", "Tapper", "Cross-section shader"], from: "#99fff2", to: "#5980ff", tilt: 3, font: "font-black" },
-  { id: "rowing", name: "Rowing Master", date: "September 2022", pitch: "Hold to row, ease off before the crew burns out, and race a rival boat to the finish.", tags: ["Idle", "Racing", "Stylized water"], from: "#d9ffff", to: "#1ab8f2", tilt: -4, font: "font-black uppercase" },
   { id: "toycar", name: "Toy Car Run", date: "September 2023", pitch: "Build a brick car with guns, then swerve down the track blasting everything in the way.", tags: ["Runner", "Shooter", "Crafting"], from: "#ffe633", to: "#f2261a", tilt: -3, font: "font-black uppercase" },
   { id: "medusa", name: "Medusa Action Master", date: "October 2022", pitch: "Aim Medusa's snake hair at limbs and turn a whole arena of soldiers to stone.", tags: ["Action", "Aim", "Ragdoll"], from: "#a6ff73", to: "#14945c", tilt: 0, font: "font-black uppercase" },
   { id: "dragon", name: "Dragon Action Master", date: "October 2022", pitch: "Hatch a dragon, then hold to breathe fire across platforms packed with enemies.", tags: ["Action", "Hold to fire", "VFX"], from: "#ffeb4d", to: "#f22e0d", tilt: 2, font: "font-black uppercase" },
+  { id: "printer", name: "Idle 3D Printer", date: "January 2023", pitch: "Tap a 3D printer through each layer, then knock the supports off the finished model.", tags: ["Idle", "Tapper", "Cross-section shader"], from: "#99fff2", to: "#5980ff", tilt: 3, font: "font-black", inReel: false },
+  { id: "rowing", name: "Rowing Master", date: "September 2022", pitch: "Hold to row, ease off before the crew burns out, and race a rival boat to the finish.", tags: ["Idle", "Racing", "Stylized water"], from: "#d9ffff", to: "#1ab8f2", tilt: -4, font: "font-black uppercase", inReel: false },
 ];
 
 export default function Showreel() {
@@ -67,13 +69,13 @@ export default function Showreel() {
                 <span className="block text-3xl md:text-4xl font-bold text-slate-400 mt-3 tracking-normal">2022 – 2023</span>
               </h1>
               <p className="text-lg md:text-xl text-slate-300 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                Eight mobile games I developed at On Off Games, cut into one minute of real gameplay.
-                Every frame is the game running live, played by a small bot, and every game is playable.
+                Six mobile games I developed at On Off Games, cut into one minute of real gameplay.
+                Every frame is the game running live, played by a small bot, and every game in it is playable.
               </p>
               <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
                 <PlayInBrowser />
                 <a href="#games" className="px-6 py-3 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 transition-all font-semibold">
-                  The eight games ↓
+                  The games ↓
                 </a>
               </div>
             </div>
@@ -102,8 +104,8 @@ export default function Showreel() {
       {/* Games */}
       <section id="games" className="max-w-6xl mx-auto px-6 py-16">
         <div className="flex items-end justify-between mb-10 border-b border-white/10 pb-4">
-          <h2 className="text-3xl md:text-4xl font-black">In the reel</h2>
-          <p className="font-mono text-xs uppercase tracking-widest text-slate-500">In order of appearance</p>
+          <h2 className="text-3xl md:text-4xl font-black">The games</h2>
+          <p className="font-mono text-xs uppercase tracking-widest text-slate-500">Six in the reel, in order · two more from the same years</p>
         </div>
 
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -113,7 +115,7 @@ export default function Showreel() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/games-soup/posters/${g.id}.jpg`} alt={`${g.name} gameplay`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                <span className="absolute top-3 left-3 font-mono text-[11px] text-white/70 bg-black/50 rounded-full px-2 py-0.5">{String(i + 1).padStart(2, "0")}</span>
+                <span className="absolute top-3 left-3 font-mono text-[11px] text-white/70 bg-black/50 rounded-full px-2 py-0.5">{g.inReel === false ? "Not in the reel" : String(i + 1).padStart(2, "0")}</span>
                 <div className="absolute bottom-3 left-4 right-4">
                   <h3
                     className={`text-2xl leading-none ${g.font} bg-clip-text text-transparent drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]`}
@@ -140,7 +142,7 @@ export default function Showreel() {
       {/* How it's made */}
       <section className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-3 gap-6">
-          <Feature title="One project, eight games">
+          <Feature title="One project, six games">
             Each game&apos;s original scene, code and art lives in one Unity 6 project, in its own assembly.
             The reel loads the next game in the background while the current one plays, then cuts on a frozen frame.
           </Feature>

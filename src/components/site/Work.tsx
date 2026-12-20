@@ -40,7 +40,7 @@ const CASES: Case[] = [
         outcome:
             "Games delivered through Google Play Console and App Store Connect. On PowerCat 2, a larger hybrid-casual game, I built the friendly AI agents, the fight and area-unlock systems, and restructured the gameplay code as it grew.",
         tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
-        link: { label: "Watch eight of them in the showreel", href: "/showreel" },
+        link: { label: "Watch six of them in the showreel", href: "/showreel" },
     },
     {
         id: "portal",
