@@ -33,7 +33,6 @@ const SKILLS = [
 const EDUCATION = [
     { title: "BS, Mathematics & Computer Science", school: "Afyon Kocatepe Üniversitesi" },
     { title: "BA, English Language & Literature", school: "Kocaeli Üniversitesi" },
-    { title: "Full Stack Web Development", school: "freeCodeCamp" },
     { title: "Pedagogical Formation", school: "Kocaeli Üniversitesi" },
 ];
 
