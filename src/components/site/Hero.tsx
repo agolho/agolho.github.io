@@ -3,6 +3,7 @@ import { Glows, Gradient, pillPrimary, pillSecondary } from "./ui";
 const STATS = [
     { value: "25+", label: "regulated slot titles at Dreidel, every one tested by BMM Labs" },
     { value: "Sole owner", label: "of game recall and audit, which I designed and built from scratch" },
+    { value: "Speaker", label: "HIT Games Conference, Istanbul: a talk on AI in game development (2023), moderating in 2024" },
 ];
 
 export default function Hero() {
@@ -50,7 +51,7 @@ export default function Hero() {
                     </a>
                 </div>
 
-                <dl className="grid sm:grid-cols-2 gap-4 mt-14">
+                <dl className="grid sm:grid-cols-3 gap-4 mt-14">
                     {STATS.map((s) => (
                         <div key={s.value} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                             <dt className="sr-only">{s.label}</dt>

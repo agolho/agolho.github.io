@@ -20,20 +20,14 @@ const ROLES = [
             "Led development and technical architecture of 40+ Unity mobile projects across hybrid-casual, puzzle and idle arcade.",
             "Integrated ad mediation (AppLovin MAX, Google Ads), analytics and attribution (GameAnalytics, Adjust, AppsFlyer).",
             "Built native bridges in Swift and Kotlin/Java, and owned delivery through Google Play Console and App Store Connect.",
+            "Represented the studio at HIT Games Conference in Istanbul: speaker and stage moderator in 2023, online moderator in 2024.",
         ],
         tags: ["Unity", "C#", "Swift", "Kotlin", "AppLovin MAX"],
     },
-    {
-        role: "Solo Game Developer",
-        company: "Self-employed",
-        when: "Jun 2015 – Feb 2019",
-        points: [
-            "Designed, built and published casual games on iOS and Android with Unity.",
-            "Ran the whole cycle alone: mechanics, UI art, performance work and store optimisation.",
-        ],
-        tags: ["Unity", "iOS", "Android"],
-    },
 ];
+
+const EARLIER =
+    "Before 2022: indie Unity games published on Google Play and the App Store (first release in 2016), and freelance websites for local businesses.";
 
 const SKILLS = [
     { group: "Game development", items: ["C#", "Unity 6 / 2022 LTS", "URP", "Editor tooling", "Addressables", "Deterministic replay"] },
@@ -74,6 +68,10 @@ export default function Experience() {
                     </li>
                 ))}
             </ol>
+            <p className="mt-8 ml-2 pl-8 text-sm text-slate-400 leading-relaxed max-w-3xl">
+                <span className="font-mono text-xs uppercase tracking-widest text-slate-500 mr-2">Earlier</span>
+                {EARLIER}
+            </p>
 
             <div className="mt-14 grid md:grid-cols-[1.3fr_1fr] gap-6">
                 <Card className="p-6">
@@ -96,6 +94,19 @@ export default function Experience() {
                                 <div className="text-sm text-slate-500">{e.school}</div>
                             </li>
                         ))}
+                    </ul>
+                    <h3 className="text-lg font-bold mt-8 mb-2">Talks</h3>
+                    <ul className="space-y-3">
+                        <li>
+                            <a href="https://www.youtube.com/watch?v=a7IjUQX7YJY" target="_blank" rel="noopener noreferrer" className="group block">
+                                <span className="text-slate-200 group-hover:text-white">Make your games stand out: the magic of AI in game development</span>
+                                <span className="block text-sm text-slate-500">HIT Games Conference, Istanbul, April 2023 · speaker and stage moderator · <span className="text-cyan-300 group-hover:underline">Watch ↗</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <span className="text-slate-200">HIT Games Conference 2024</span>
+                            <span className="block text-sm text-slate-500">Online moderator</span>
+                        </li>
                     </ul>
                     <h3 className="text-lg font-bold mt-8 mb-2">Languages</h3>
                     <p className="text-sm text-slate-300">{LANGUAGES}</p>
