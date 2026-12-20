@@ -29,7 +29,7 @@ export default function Hero() {
                             that replays any past round of a real-money slot exactly as it was played, for operators and regulators.
                         </p>
                         <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
-                            <a href="#recall-lab" className={pillPrimary}>▶ Try Recall Lab</a>
+                            <a href="#play-recall" className={pillPrimary}>▶ Try Recall Lab</a>
                             <a href="#work" className={pillSecondary}>See my work</a>
                             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={pillSecondary}>CV (PDF)</a>
                         </div>
