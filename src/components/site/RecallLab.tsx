@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Card, Section } from "./ui";
 
-// Recall Lab: the public demo of the recall pattern. Original game, code, maths and art.
-// The Unity web build lives in public/recall-lab/ (about 7 MB); it loads only when the visitor presses play.
+// Recall Lab: the public demo of the recall pattern. Original game, code and maths; art generated with Google Gemini.
+// The Unity web build lives in public/recall-lab/ (about 15 MB); it loads only when the visitor presses play.
 const BUILD = "/recall-lab/index.html";
 const REPO = "https://github.com/agolho/recall-lab";
 const REPO_LIVE = false; // flip when the public repo exists; until then no source link is shown
@@ -41,7 +41,7 @@ function Player() {
                         <img src="/recall-lab/poster.jpg" alt="Recall Lab in recall mode: round history, round data, events and replay controls beside the reels"
                             className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-75 transition-opacity" />
                         <span className="relative inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-bold shadow-lg group-hover:bg-cyan-200 transition-colors">
-                            ▶ Play Recall Lab <span className="font-normal opacity-60 text-sm">· 7 MB</span>
+                            ▶ Play Recall Lab <span className="font-normal opacity-60 text-sm">· 15 MB</span>
                         </span>
                     </button>
                 )}
@@ -103,7 +103,7 @@ export default function RecallLab() {
                     ))}
                 </dl>
             </div>
-            <p className="mt-6 text-sm text-slate-500">Built from scratch in Unity 6. Art is CC0 from Kenney. No employer code or assets.</p>
+            <p className="mt-6 text-sm text-slate-500">Built from scratch in Unity 6. Symbol and background art generated with Google Gemini. No employer code or assets.</p>
         </Section>
     );
 }
