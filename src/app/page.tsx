@@ -14,8 +14,8 @@ export default function Home() {
       <Nav />
       <Hero />
       <RecallLab />
-      <ShowreelStrip />
       <Work />
+      <ShowreelStrip />
       <Experience />
       <SideProjects />
       <Contact />
