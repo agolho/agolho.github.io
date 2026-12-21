@@ -2,18 +2,19 @@ import { Card, Section, Tags } from "./ui";
 import Talks from "./Talks";
 
 // Compact timeline: dates, title, one line. The detail lives in Work and in the CV.
-const ROLES = [
+const ROLES: { when: string; role: string; company: string; line: string; link?: { label: string; href: string } }[] = [
     {
         when: "May 2024 – now",
         role: "Frontend Developer (Game Systems)",
         company: "Dreidel Interactive",
-        line: "Video slots for casino cabinets. I designed and own game recall and audit across 25+ lab-certified titles, and build the team's pre-lab testing tools.",
+        line: "Regulated real-money video slots for casino cabinets in Mexico and the USA. I designed and own game recall and audit across 25+ lab-certified titles, and build the team's pre-lab testing tools.",
     },
     {
         when: "Apr 2022 – May 2024",
         role: "Game Developer",
         company: "On Off Games",
-        line: "Hyper- and hybrid-casual mobile games in Unity: 100+ prototypes, 10 soft launches, 3 global launches, with ads, analytics and native bridges. Led small dev teams on two hybrid-casual games.",
+        line: "My first full-time studio job after moving from teaching into development: small hyper- and hybrid-casual mobile games in Unity, built fast. 100+ prototypes, 10 soft launches, 3 global launches, and later led small dev teams on two hybrid-casual games.",
+        link: { label: "Early-work reel →", href: "/showreel" },
     },
     {
         when: "2019 – 2022",
@@ -30,11 +31,11 @@ const ROLES = [
 ];
 
 const SKILLS = [
-    { group: "Game development", items: ["C#", "Unity 6 / 2022 LTS", "URP", "Editor tooling", "Addressables", "Deterministic replay"] },
-    { group: "Platforms", items: ["iOS", "Android", "WebGL", "Casino cabinets"] },
-    { group: "Mobile SDKs", items: ["AppLovin MAX", "GameAnalytics", "Adjust", "AppsFlyer", "Swift and Kotlin bridges"] },
+    { group: "Regulated gaming", items: ["Game recall", "Audit trails", "Deterministic replay", "Pre-lab test cases", "Lab certification (BMM Labs)"] },
+    { group: "Engineering", items: ["C#", ".NET", "Unity 6 / 2022 LTS", "Blazor", "Editor tooling", "Reflection"] },
+    { group: "Platforms", items: ["Casino cabinets", "WebGL", "iOS", "Android"] },
     { group: "Web", items: ["TypeScript", "Next.js", "React", "Node.js", "Firebase"] },
-    { group: "Workflow", items: ["Git", "Unit testing", "Claude Code"] },
+    { group: "Workflow", items: ["Git", "Unit testing (xUnit, Unity Test Framework)", "CI", "Claude Code"] },
 ];
 
 const EDUCATION = [
@@ -57,7 +58,10 @@ export default function Experience() {
                             <h3 className="text-lg md:text-xl font-bold">
                                 {r.role} <span className="text-slate-400 font-normal">· {r.company}</span>
                             </h3>
-                            <p className="mt-1 text-slate-300 leading-relaxed max-w-3xl">{r.line}</p>
+                            <p className="mt-1 text-slate-300 leading-relaxed max-w-3xl">
+                                {r.line}
+                                {r.link && <> <a href={r.link.href} className="text-sm font-semibold text-slate-400 hover:text-cyan-300 whitespace-nowrap">{r.link.label}</a></>}
+                            </p>
                         </div>
                     </li>
                 ))}

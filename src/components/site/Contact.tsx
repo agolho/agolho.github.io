@@ -3,7 +3,7 @@ import { pillPrimary, pillSecondary } from "./ui";
 // Shared by the home page and /showreel.
 export default function Contact({
     title = "Like what you see?",
-    body = "I'm a senior Unity / C# developer looking for my next team. I'm happy to walk you through Recall Lab, the showreel, or any of the code.",
+    body = "I'm a Unity / C# developer who specialises in game recall, audit and test tooling for regulated gaming, and I'm looking for my next team. I'm happy to walk you through Recall Lab, CaseForge or any of the code.",
 }: {
     title?: string;
     body?: string;

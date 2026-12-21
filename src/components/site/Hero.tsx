@@ -19,7 +19,7 @@ export default function Hero() {
                         I build <Gradient>deterministic, testable</Gradient> game systems, and ship them at volume.
                     </h1>
                     <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto md:mx-0 leading-relaxed">
-                        Right now I own the game recall that replays any past round of a real-money slot exactly as it was played.
+                        Right now I own the game recall that replays any past round of a real-money slot exactly as it was played, and the test tooling that gets each game through lab certification.
                     </p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
                         <a href="#play-recall" data-track="recall-lab-play" className={pillPrimary}>▶ Try Recall Lab</a>

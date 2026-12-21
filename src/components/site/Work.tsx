@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Card, GitHubPill, Section, Tags, pillSmPrimary } from "./ui";
 import RecallLab from "./RecallLab";
 
@@ -13,9 +12,7 @@ type Case = {
     tags: string[];
     note?: string;
     link?: { label: string; href: string };
-    play?: { href: string; size: string };
     repo?: string;
-    reel?: boolean;
 };
 
 // Written in Problem, Role, Tools, Outcome form. Dreidel game titles stay out (NDA).
@@ -35,61 +32,41 @@ const CASES: Case[] = [
         tags: ["Unity", "C#", "Deterministic replay", "Regulated gaming", "Editor tooling"],
     },
     {
-        id: "mobile",
-        when: "2022 – 2024 · On Off Games",
-        title: "100+ prototypes, 13 launches",
-        problem: "A hyper- and hybrid-casual studio lives on shipping many small games quickly, testing them on real players, and keeping the winners stable and monetised.",
-        role: "Game developer on hybrid-casual, puzzle and idle arcade games: over 100 prototypes, 20 iterated further, 10 soft launches and 3 global launches: Cube Tangle and Shooting Ducks, plus live-ops seasonal content and video ad creatives for Epic Hero. I led a small team of developers on Alphabet Rush as it grew into a hybrid-casual game.",
+        id: "tooling",
+        when: "Open source · .NET 10 · Blazor",
+        title: "CaseForge: test cases for slot maths",
+        problem:
+            "Before a slot goes to the test lab, QA forces exact outcomes to check the maths: stop the reels here, trigger the bonus, award 12 free spins. Writing those cases by hand in XML is slow and error-prone, and a hand-built form breaks every time the maths team adds a field.",
+        role: "Built it on my own, as an open-source version of the pre-lab testing tools I build day to day. No employer games, maths or data.",
         tools:
-            "Unity and C#, URP. Ad mediation with AppLovin MAX and Google Ads, analytics and attribution with GameAnalytics, Adjust and AppsFlyer, and native bridges in Swift and Kotlin/Java.",
+            "C# on .NET 10 with Blazor Server. Reflection builds the edit form from whatever test-case type the DLL defines; Mono.Cecil patches missing constructors in memory so the types serialise; a validator flags bad grids and values before a run. 27 xUnit tests in CI.",
         outcome:
-            "Games delivered through Google Play Console and App Store Connect. I was lead developer on a larger, unreleased hybrid-casual action game: I built the friendly AI agents and the fight and area-unlock systems, and restructured the gameplay code as it grew.",
-        tags: ["Unity", "C#", "iOS", "Android", "AppLovin MAX", "Addressables"],
-        link: { label: "Open the showreel →", href: "/showreel" },
-        play: { href: "/games-soup/play/index.html", size: "108 MB" },
-        repo: "https://github.com/agolho/hypercasual-showreel",
-        reel: true,
-    },
-    {
-        id: "portal",
-        when: "2024 · personal project, now retired",
-        title: "WebGL games portal",
-        problem: "Six Unity games needed one home on the web, open only to holders of a set of NFTs, with a shared leaderboard.",
-        role: "Built the site, the wallet sign-in and ownership checks, and the Unity WebGL integration.",
-        tools: "Next.js, Solana wallet adapter for sign-in and ownership checks, Unity WebGL builds embedded in the site, Firebase for the live leaderboard and server-status board.",
-        outcome: "A live portal with six playable games and a shared leaderboard. The site has since been retired, and the source is public.",
-        tags: ["Next.js", "TypeScript", "Unity WebGL", "Firebase", "Solana"],
-        repo: "https://github.com/agolho/webgl-games-portal",
+            "Point it at any compiled maths DLL and it builds the form, saves and loads cases as XML, and runs them through the DLL's own code. The DLL never references CaseForge, and the form stays in sync with it automatically.",
+        tags: ["C#", ".NET 10", "Blazor", "Reflection", "Mono.Cecil", "xUnit"],
+        repo: "https://github.com/agolho/CaseForge",
     },
 ];
 
-// The six games in the showreel, in reel order (Games Soup, Assets/Editor/ReelSetup.cs).
-const REEL = [
-    { id: "alphabet", name: "Alphabet Rush" },
-    { id: "guitar", name: "Guitar Hi Rush" },
-    { id: "seesaw", name: "Seesaw Idle 3D" },
-    { id: "toycar", name: "Toy Car Run" },
-    { id: "medusa", name: "Medusa Action Master" },
-    { id: "dragon", name: "Dragon Action Master" },
-];
-
-function Reel() {
+// The technical article that goes with Recall Lab. It names no employer.
+function Writing() {
     return (
-        <Link href="/showreel" className="group mt-6 block" aria-label="Open the showreel: six of these games in one minute of live gameplay">
-            <ul className="grid grid-cols-3 md:grid-cols-6 gap-3">
-                {REEL.map((p, i) => (
-                    <li key={p.id} className="aspect-[9/14] overflow-hidden rounded-xl border border-white/10 bg-slate-900 group-hover:border-white/25 transition-colors">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/games-soup/posters/${p.id}.jpg`} alt={p.name} loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            style={{ transitionDelay: `${i * 30}ms` }} />
-                    </li>
-                ))}
-            </ul>
-            <p className="mt-3 text-sm text-slate-400">Showreel: six of these games cut into one minute of live gameplay, each one playable in the browser.</p>
-        </Link>
+        <Card className="p-6 md:p-8">
+            <article id="writing" aria-labelledby="case-writing" className="scroll-mt-24 flex flex-wrap items-center justify-between gap-6">
+                <div className="max-w-2xl">
+                    <p className="font-mono text-xs uppercase tracking-widest text-slate-500">Writing · DEV Community · December 2026</p>
+                    <h3 id="case-writing" className="mt-2 text-2xl md:text-3xl font-black tracking-tight">Game recall is a data problem, not a video problem</h3>
+                    <p className="mt-3 text-slate-300 leading-relaxed">
+                        Why a recall should replay the round from its stored record instead of recording the screen, how to prove
+                        the replay can&apos;t drift, and what a production recall adds on top: the companion article to Recall Lab.
+                    </p>
+                </div>
+                <a href={ARTICLE} target="_blank" rel="noopener noreferrer" className={pillSmPrimary}>Read the article ↗</a>
+            </article>
+        </Card>
     );
 }
+
+const ARTICLE = "https://dev.to/agolho/game-recall-is-a-data-problem-not-a-video-problem-2oke";
 
 const ROWS: { k: keyof Pick<Case, "problem" | "role" | "tools" | "outcome">; label: string }[] = [
     { k: "problem", label: "Problem" },
@@ -100,10 +77,10 @@ const ROWS: { k: keyof Pick<Case, "problem" | "role" | "tools" | "outcome">; lab
 
 export default function Work() {
     return (
-        <Section id="work" label="Selected work" title="What I've built" aside="Newest first">
+        <Section id="work" label="Selected work" title="What I've built" aside="Recall, audit and test tooling">
             <div className="space-y-6">
                 {CASES.map((c) => (
-                    <div key={c.id} className="space-y-6">
+                    <div key={c.id} id={c.id} className="space-y-6 scroll-mt-24">
                     <Card className="p-6 md:p-8">
                         <article aria-labelledby={`case-${c.id}`}>
                             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -111,14 +88,9 @@ export default function Work() {
                                     <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
                                     <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
                                 </div>
-                                {(c.play || c.repo) && (
+                                {c.repo && (
                                     <div className="flex flex-wrap gap-2">
-                                        {c.play && (
-                                            <a href={c.play.href} target="_blank" rel="noopener noreferrer" className={pillSmPrimary}>
-                                                ▶ Play <span className="font-normal opacity-60 text-sm">· {c.play.size}</span>
-                                            </a>
-                                        )}
-                                        {c.repo && <GitHubPill href={c.repo} />}
+                                        <GitHubPill href={c.repo} />
                                     </div>
                                 )}
                             </div>
@@ -130,7 +102,6 @@ export default function Work() {
                                     </div>
                                 ))}
                             </dl>
-                            {c.reel && <Reel />}
                             {c.note && <p className="mt-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-5">{c.note}</p>}
                             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                                 <Tags items={c.tags} />
@@ -149,6 +120,7 @@ export default function Work() {
                     {c.id === "recall" && <RecallLab />}
                     </div>
                 ))}
+                <Writing />
             </div>
         </Section>
     );
