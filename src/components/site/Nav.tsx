@@ -2,7 +2,8 @@ import { GitHubMark } from "./ui";
 const LINKS = [
     { href: "#work", label: "Work" },
     { href: "#recall-lab", label: "Recall Lab" },
-    { href: "/showreel", label: "Showreel" },
+    { href: "#tooling", label: "Tooling" },
+    { href: "#writing", label: "Writing" },
     { href: "#experience", label: "Experience" },
     { href: "#contact", label: "Contact" },
 ];
