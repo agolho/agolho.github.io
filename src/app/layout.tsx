@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -46,6 +47,7 @@ export default function RootLayout({
         className={`${outfit.variable} ${geistMono.variable} antialiased bg-[#07070b] text-slate-100 font-sans`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

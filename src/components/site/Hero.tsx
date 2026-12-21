@@ -22,7 +22,7 @@ export default function Hero() {
                         Right now I own the game recall that replays any past round of a real-money slot exactly as it was played.
                     </p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
-                        <a href="#play-recall" className={pillPrimary}>▶ Try Recall Lab</a>
+                        <a href="#play-recall" data-track="recall-lab-play" className={pillPrimary}>▶ Try Recall Lab</a>
                         <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={pillSecondary}>CV (PDF)</a>
                         <GitHubPill href="https://github.com/agolho" className={pillSecondary} />
                     </div>

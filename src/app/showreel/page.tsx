@@ -74,7 +74,7 @@ export default function Showreel() {
               </p>
               <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
                 <PlayInBrowser />
-                <a href="#games" className="px-6 py-3 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 transition-all font-semibold">
+                <a href="#games" data-track="showreel-browse-games" className="px-6 py-3 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 transition-all font-semibold">
                   The games ↓
                 </a>
               </div>

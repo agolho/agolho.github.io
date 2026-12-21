@@ -24,7 +24,7 @@ export default function PlayInBrowser() {
 
   if (!available) {
     return (
-      <a href="#top" onClick={(e) => { e.preventDefault(); document.querySelector("video")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
+      <a href="#top" data-track="showreel-watch-video" onClick={(e) => { e.preventDefault(); document.querySelector("video")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
         className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-fuchsia-200 transition-colors">
         ▶ Watch the reel
       </a>
@@ -33,7 +33,7 @@ export default function PlayInBrowser() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)}
+      <button data-track="showreel-play-webgl" onClick={() => setOpen(true)}
         className="px-6 py-3 rounded-full bg-white text-black font-bold hover:bg-fuchsia-200 transition-colors">
         ▶ Play it in your browser
       </button>
