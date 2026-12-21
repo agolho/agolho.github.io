@@ -33,7 +33,7 @@ export default function RecallLab() {
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        <a href="#play-recall" className={pillSmPrimary}>
+                        <a href="#play-recall" data-track="recall-lab-play" className={pillSmPrimary}>
                             ▶ Play <span className="font-normal opacity-60 text-sm">· 15 MB</span>
                         </a>
                         {REPO_LIVE && <GitHubPill href={REPO} />}

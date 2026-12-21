@@ -113,7 +113,7 @@ export default function RecallWindow() {
                             className="absolute inset-0 w-full h-full object-cover" />
                     )}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-black/25 transition-colors">
-                        <button type="button" onClick={() => setOpen(true)}
+                        <button type="button" data-track="recall-lab-play" onClick={() => setOpen(true)}
                             className="inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-white text-black font-bold shadow-[0_10px_40px_rgba(0,0,0,0.6)] hover:bg-cyan-200 transition-colors">
                             ▶ Play it <span className="font-normal opacity-60 text-sm">· 15 MB</span>
                         </button>
