@@ -14,23 +14,23 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Yusuf Bektas, game recall and audit developer (Unity / C#) in regulated gaming. Sole owner of game recall and audit across 25+ lab-certified real-money slot titles at Dreidel Interactive, plus the test tooling that gets them through certification.";
+  "Yusuf Bektas, senior Unity / C# developer. I build deterministic, testable game systems. Sole owner of game recall and audit across 25+ lab-certified real-money slot titles at Dreidel Interactive, plus the test tooling that gets them through certification.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agolho.github.io"),
-  title: "Yusuf Bektas | Game Recall & Audit Developer",
+  title: "Yusuf Bektas | Senior Unity / C# Developer",
   description,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Yusuf Bektas",
-    title: "Yusuf Bektas | Game Recall & Audit Developer",
+    title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
     images: [{ url: "/avatar.png", width: 512, height: 512, alt: "Yusuf Bektas" }],
   },
   twitter: {
     card: "summary",
-    title: "Yusuf Bektas | Game Recall & Audit Developer",
+    title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
     images: ["/avatar.png"],
   },

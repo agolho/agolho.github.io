@@ -12,14 +12,14 @@ export default function Hero() {
                         <img src="/avatar.png" alt="Yusuf Bektas" width={44} height={44} className="w-11 h-11 rounded-full object-cover border border-white/20" />
                         <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/80 text-left">
                             Yusuf Bektas
-                            <span className="block text-slate-400 tracking-[0.2em]">Game recall &amp; audit developer · Unity / C#</span>
+                            <span className="block text-slate-400 tracking-[0.2em]">Senior Unity / C# developer</span>
                         </p>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.02]">
-                        I build the <Gradient>recall and audit</Gradient> systems regulated slot games need to pass certification.
+                        I build <Gradient>deterministic, testable</Gradient> game systems, and ship them at volume.
                     </h1>
                     <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto md:mx-0 leading-relaxed">
-                        Operators, regulators and test labs use my recall to replay any past round of a real-money slot exactly as it was played. I also build the test tooling that gets each game through lab certification.
+                        Right now I own the game recall that replays any past round of a real-money slot exactly as it was played, and the test tooling that gets each game through lab certification.
                     </p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start pt-2">
                         <a href="#play-recall" data-track="recall-lab-play" className={pillPrimary}>▶ Try Recall Lab</a>
