@@ -31,12 +31,24 @@ npm run lint
 | Hero and the Recall Lab window | `src/components/site/Hero.tsx`, `RecallWindow.tsx` |
 | Case studies (recall, Recall Lab, CaseForge, writing) | `src/components/site/Work.tsx`, `RecallLab.tsx` |
 | Timeline, skills, education, talks | `src/components/site/Experience.tsx`, `Talks.tsx` |
+| Emblem, staves and notes | `src/components/site/notation.tsx`, `emblemPath.ts` |
+| Seeded tune in the hero | `src/components/site/Score.tsx`, `tune.ts` |
+| Colours and type | `src/app/globals.css` |
 | Side projects | `src/components/site/SideProjects.tsx` |
 | Early-work archive page | `src/app/showreel/page.tsx` |
 | Recall Lab web build | `public/recall-lab/` |
 | Visit and click tracking (GoatCounter) | `src/components/Analytics.tsx` |
 | Resume download | `public/resume.pdf` |
 | Page title and link-preview metadata | `src/app/layout.tsx` |
+
+## Design language
+
+The site is set like a printed Renaissance score. The emblem stands where a clef would, and its hairlines run on into the staff.
+
+- **Vellum** `#efeadf` ground, **ink** `#17130e` text, **vermilion** `#c02c17` for staves and rubrics (small italic headings), **lapis** `#1f3b94` for links, initials and full-width fields.
+- One family, EB Garamond, in roman and italic. No monospace, capitals or pills.
+- Notes are mensural (diamonds and breves). A staff always carries something: a tune, the steps of a process, or a section opening.
+- Decorative staves are written by `writeTune(seed)`, so they are the same on every load.
 
 ## Deploy
 

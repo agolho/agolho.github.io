@@ -1,85 +1,90 @@
 import type { ReactNode } from "react";
+import { Custos, Note, SPACE } from "./notation";
+import { writeTune } from "./tune";
 
-// Shared building blocks in the /showreel style: near-black page, soft colour glows,
-// heavy type, white pill for the main action, faint-bordered rounded cards, mono labels.
+// Shared building blocks. The page is a printed Renaissance score: vellum, ink, vermilion for staves and rubrics,
+// lapis for initials, links and whole fields. One family (EB Garamond) in roman and italic, no boxes, no pills.
 
-export function Glows({ className = "" }: { className?: string }) {
+/** The small red italic line a scribe would write above a passage. */
+export function Rubric({ children, className = "" }: { children: ReactNode; className?: string }) {
+    return <p className={`italic text-lg text-vermilion ${className}`}>{children}</p>;
+}
+
+/** A woodcut initial: the letter in a lapis block, with the emblem's strokes enlarged as its strapwork. */
+export function Initial({ letter }: { letter: string }) {
     return (
-        <div aria-hidden="true" className={`absolute inset-0 pointer-events-none overflow-hidden ${className}`}>
-            <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-fuchsia-600/20 blur-[120px]" />
-            <div className="absolute top-20 -right-40 w-[32rem] h-[32rem] rounded-full bg-cyan-500/15 blur-[120px]" />
-            <div className="absolute bottom-0 left-1/3 w-[28rem] h-[28rem] rounded-full bg-amber-500/10 blur-[120px]" />
+        <svg viewBox="0 0 100 100" className="shrink-0 w-20 h-20 md:w-28 md:h-28 bg-lapis" aria-hidden="true">
+            <g className="text-[#4d6fc9]">
+                <use href="#emblem" x="-62" y="-50" width="224" height="200" />
+            </g>
+            <rect x="4" y="4" width="92" height="92" fill="none" stroke="var(--color-vellum)" strokeWidth="1.2" />
+            <text x="50" y="79" textAnchor="middle" fontSize="84" fontWeight="600" fill="var(--color-vellum)" className="font-sans">{letter}</text>
+        </svg>
+    );
+}
+
+/** A staff across the full window, with a few notes written by the section's own seed at its right-hand end. */
+export function StaffRule({ seed }: { seed: number }) {
+    const notes = writeTune(seed, 8);
+    return (
+        <div className="relative h-16 my-2" aria-hidden="true">
+            <div className="absolute top-1/2 left-1/2 w-screen -translate-x-1/2 -translate-y-1/2 h-[33px] flex flex-col justify-between">
+                {[0, 1, 2, 3, 4].map((l) => <span key={l} className="block h-px bg-vermilion" />)}
+            </div>
+            <svg viewBox={`0 ${-4 * SPACE} 1700 ${8 * SPACE}`} className="absolute right-0 top-1/2 -translate-y-1/2 h-16 overflow-visible text-ink">
+                {notes.map((n, i) => <Note key={i} kind={n.kind} step={n.step} x={80 + i * 190} />)}
+                <Custos x={1590} step={3} />
+            </svg>
         </div>
     );
 }
 
-export function Gradient({ children }: { children: ReactNode }) {
-    return (
-        <span className="bg-gradient-to-r from-fuchsia-400 via-amber-300 to-cyan-300 bg-clip-text text-transparent">
-            {children}
-        </span>
-    );
-}
-
-export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
-    return <p className={`font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80 ${className}`}>{children}</p>;
-}
-
 export function Section({
     id,
-    label,
     title,
     lede,
     aside,
+    seed,
     children,
 }: {
     id: string;
-    label?: string;
-    title: ReactNode;
+    title: string;
     lede?: ReactNode;
     aside?: ReactNode;
+    seed: number;
     children: ReactNode;
 }) {
     return (
-        <section id={id} aria-labelledby={`${id}-title`} className="max-w-6xl mx-auto px-6 py-16 scroll-mt-16">
-            <header className="mb-10 space-y-4">
-                {label && <Label>{label}</Label>}
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
-                    <h2 id={`${id}-title`} className="text-3xl md:text-5xl font-black tracking-tight">{title}</h2>
-                    {aside && <div className="font-mono text-xs uppercase tracking-widest text-slate-500">{aside}</div>}
+        <section id={id} aria-labelledby={`${id}-title`} className="max-w-6xl mx-auto px-6 pt-14 pb-10 scroll-mt-14">
+            <StaffRule seed={seed} />
+            <header className="mt-10 mb-12">
+                <div className="flex items-end gap-2 md:gap-3">
+                    <Initial letter={title[0]} />
+                    <h2 id={`${id}-title`} className="text-4xl md:text-6xl font-medium tracking-tight leading-none md:pb-2.5 pb-1.5">
+                        <span className="sr-only">{title}</span>
+                        <span aria-hidden="true">{title.slice(1)}</span>
+                    </h2>
+                    {aside && <div className="hidden sm:block ml-auto italic text-lg text-faded pb-1">{aside}</div>}
                 </div>
-                {lede && <p className="text-lg text-slate-300 max-w-3xl leading-relaxed">{lede}</p>}
+                {lede && <p className="mt-6 text-xl text-faded max-w-3xl leading-relaxed">{lede}</p>}
             </header>
             {children}
         </section>
     );
 }
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-    return <div className={`rounded-2xl border border-white/10 bg-white/[0.02] ${className}`}>{children}</div>;
+/** Keywords as one running line, the way an index entry is set. */
+export function Tags({ items, className = "text-faded" }: { items: string[]; className?: string }) {
+    return <p className={`italic ${className}`}>{items.join(", ")}</p>;
 }
 
-export function Tag({ children }: { children: ReactNode }) {
-    return <span className="text-[11px] font-mono text-slate-400 border border-white/10 rounded-full px-2 py-0.5">{children}</span>;
-}
-
-export function Tags({ items }: { items: string[] }) {
-    return (
-        <div className="flex flex-wrap gap-1.5">
-            {items.map((t) => (
-                <Tag key={t}>{t}</Tag>
-            ))}
-        </div>
-    );
-}
-
-const pillBase = "inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-colors";
-export const pillPrimary = `${pillBase} bg-white text-black font-bold hover:bg-cyan-200`;
-export const pillSecondary = `${pillBase} border border-white/15 hover:border-white/40 hover:bg-white/5`;
-// Compact pills for card headers.
-const pillSmBase = "shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-colors";
-export const pillSmPrimary = `${pillSmBase} bg-white text-black font-bold hover:bg-cyan-200`;
-export const pillSmSecondary = `${pillSmBase} font-semibold border border-white/15 hover:border-white/40 hover:bg-white/5`;
+const button = "inline-flex items-center justify-center gap-2 min-h-12 px-5 py-2.5 text-lg font-semibold transition-colors";
+export const primary = `${button} bg-ink text-vellum hover:bg-lapis`;
+export const secondary = `${button} border border-ink/70 hover:bg-ink hover:text-vellum`;
+// The same two on a lapis ground.
+export const primaryOnLapis = `${button} bg-vellum text-ink hover:bg-white`;
+export const secondaryOnLapis = `${button} border border-vellum/70 text-vellum hover:bg-vellum hover:text-ink`;
+export const textLink = "text-lapis underline decoration-1 underline-offset-4 hover:text-vermilion";
 
 export function GitHubMark({ className = "w-4 h-4" }: { className?: string }) {
     return (
@@ -89,19 +94,11 @@ export function GitHubMark({ className = "w-4 h-4" }: { className?: string }) {
     );
 }
 
-/** Outline pill linking to a GitHub repository or profile. */
-export function GitHubPill({ href, className = pillSmSecondary, label = "GitHub" }: { href: string; className?: string; label?: string }) {
+/** Outline button linking to a GitHub repository or profile. */
+export function GitHubLink({ href, className = secondary, label = "GitHub" }: { href: string; className?: string; label?: string }) {
     return (
         <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
             <GitHubMark /> {label}
-        </a>
-    );
-}
-
-export function ExternalLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
-    return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-            {children}
         </a>
     );
 }

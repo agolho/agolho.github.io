@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Beats, { type Beat } from "./Beats";
 
 // The Recall Lab window in the hero: loops a recording with the four beats underneath (the active beat follows
 // video.currentTime). From sm up it is the 16:9 wide loop; below sm a 9:16 phone loop with the same beat times.
@@ -13,11 +14,11 @@ const BUILD = "/recall-lab/index.html"; // Unity web build, about 15 MB; loads o
 const PLAY_HASH = "#play-recall";
 
 // `at` = second in the 29.6 s loop where each beat starts (from the recording).
-const STEPS = [
-    { n: 1, label: "Play", at: 0.4 },
-    { n: 2, label: "Replay from the record", at: 11.4 },
-    { n: 3, label: "Verify the hash chain", at: 20.9 },
-    { n: 4, label: "Tamper → chain breaks", at: 24.2 },
+const STEPS: (Beat & { at: number })[] = [
+    { title: "Play", at: 0.4, step: 2, kind: "minim" },
+    { title: "Replay from the record", at: 11.4, step: 2, kind: "minim" },
+    { title: "Verify the hash chain", at: 20.9, step: 4, kind: "semibreve" },
+    { title: "Tamper, and the chain breaks", at: 24.2, step: 7, kind: "minim" },
 ];
 
 function Overlay({ onClose }: { onClose: () => void }) {
@@ -31,19 +32,19 @@ function Overlay({ onClose }: { onClose: () => void }) {
         return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
     }, [onClose]);
     return (
-        <div role="dialog" aria-modal="true" aria-label="Recall Lab, playable" className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex flex-col">
-            <div className="flex items-center gap-4 px-4 h-12 border-b border-white/10 text-sm">
+        <div role="dialog" aria-modal="true" aria-label="Recall Lab, playable" className="fixed inset-0 z-[100] bg-ink text-vellum flex flex-col">
+            <div className="flex items-center gap-4 px-4 h-12 border-b border-vellum/25">
                 <span className="font-bold">Recall Lab</span>
-                <span className="hidden sm:inline text-slate-400 truncate">
-                    Spin a few times, then press <b className="text-slate-200">Recall</b>: pick a round, step through it, <b className="text-slate-200">Verify</b> it, then try <b className="text-slate-200">Tamper</b>.
+                <span className="hidden sm:inline text-vellum/75 truncate">
+                    Spin a few times, then press <b className="text-vellum">Recall</b>: pick a round, step through it, <b className="text-vellum">Verify</b> it, then try <b className="text-vellum">Tamper</b>.
                 </span>
                 <span className="ml-auto flex items-center gap-4 shrink-0">
                     <a href={BUILD} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">New tab ↗</a>
-                    <button ref={close} type="button" onClick={onClose} className="px-3 py-1 rounded-full border border-white/20 hover:bg-white hover:text-black transition-colors">Close ✕</button>
+                    <button ref={close} type="button" onClick={onClose} className="px-3 py-1 border border-vellum/60 hover:bg-vellum hover:text-ink transition-colors">Close ✕</button>
                 </span>
             </div>
             <div className="flex-1 min-h-0 flex items-center justify-center p-2 sm:p-6">
-                <div className="w-full max-h-full aspect-video max-w-[calc((100vh-7rem)*16/9)] rounded-xl overflow-hidden border border-white/15 bg-black">
+                <div className="w-full max-h-full aspect-video max-w-[calc((100vh-7rem)*16/9)] overflow-hidden bg-black">
                     <iframe src={BUILD} title="Recall Lab, playable" className="w-full h-full" allow="fullscreen" />
                 </div>
             </div>
@@ -70,8 +71,8 @@ export default function RecallWindow() {
         const v = ref.current;
         if (!v) return;
         const onTime = () => {
-            let cur = STEPS[0].n;
-            for (const s of STEPS) if (v.currentTime >= s.at) cur = s.n;
+            let cur = 0;
+            STEPS.forEach((s, i) => { if (v.currentTime >= s.at) cur = i; });
             setActive(cur);
         };
         v.addEventListener("timeupdate", onTime);
@@ -90,15 +91,14 @@ export default function RecallWindow() {
         return () => window.removeEventListener("hashchange", start);
     }, []);
 
+    const seek = (i: number) => {
+        if (ref.current) ref.current.currentTime = STEPS[i].at;
+        setActive(i);
+    };
+
     return (
         <div>
-            <div className="rounded-xl border border-white/15 bg-[#0d0d14] overflow-hidden shadow-[0_40px_100px_-40px_rgba(34,211,238,0.45)]">
-                <div className="flex items-center gap-1.5 px-3 h-9 border-b border-white/10">
-                    <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                    <span className="ml-3 font-mono text-[11px] text-slate-400 truncate">Recall Lab: replay any past round</span>
-                </div>
+            <div className="border border-ink p-1.5 md:p-2">
                 <div className="relative aspect-[9/16] sm:aspect-video bg-black">
                     {wide === null ? (
                         <picture>
@@ -114,24 +114,15 @@ export default function RecallWindow() {
                     )}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-black/25 transition-colors">
                         <button type="button" data-track="recall-lab-play" onClick={() => setOpen(true)}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-full bg-white text-black font-bold shadow-[0_10px_40px_rgba(0,0,0,0.6)] hover:bg-cyan-200 transition-colors">
-                            ▶ Play it <span className="font-normal opacity-60 text-sm">· 15 MB</span>
+                            className="inline-flex items-center gap-2 min-h-12 px-6 py-2.5 bg-vellum text-ink text-lg font-semibold hover:bg-lapis hover:text-vellum transition-colors">
+                            Play it <span className="font-normal italic">(15 MB)</span>
                         </button>
                     </div>
                 </div>
             </div>
-            <ol className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="What the loop shows">
-                {STEPS.map((s) => {
-                    const on = wide !== null && active === s.n;
-                    return (
-                        <li key={s.n}
-                            className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-colors ${on ? "border-cyan-300/60 bg-cyan-300/10 text-white" : "border-white/10 text-slate-400"}`}>
-                            <span className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center font-mono text-xs ${on ? "bg-cyan-300 text-black" : "bg-white/10 text-slate-300"}`}>{s.n}</span>
-                            {s.label}
-                        </li>
-                    );
-                })}
-            </ol>
+            <div className="mt-4">
+                <Beats items={STEPS} active={wide === null ? null : active} label="What the loop shows" onPick={seek} />
+            </div>
             {open && <Overlay onClose={() => setOpen(false)} />}
         </div>
     );

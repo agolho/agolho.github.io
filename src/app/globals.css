@@ -1,23 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-outfit);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-garamond), "EB Garamond", Garamond, Georgia, serif;
+  --color-vellum: #efeadf;
+  --color-ink: #17130e;
+  --color-faded: #5a5146;
+  --color-vermilion: #c02c17;
+  --color-lapis: #1f3b94;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #07070b;
+  background: var(--color-vellum);
 }
 
 body {
-  background: #07070b;
-  color: #f1f5f9;
+  background: var(--color-vellum);
+  color: var(--color-ink);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-variant-numeric: oldstyle-nums;
+  font-feature-settings: "liga", "dlig";
+}
+
+::selection {
+  background: var(--color-lapis);
+  color: var(--color-vellum);
 }
 
 /* Keyboard focus ring */
 :focus-visible {
-  outline: 2px solid #67e8f9;
+  outline: 2px solid var(--color-vermilion);
   outline-offset: 3px;
 }
 

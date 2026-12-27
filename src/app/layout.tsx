@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Outfit, Geist_Mono } from "next/font/google";
+import { EB_Garamond } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+import { EmblemDefs } from "@/components/site/notation";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const garamond = EB_Garamond({
+  variable: "--font-garamond",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
 });
 
 const description =
@@ -26,13 +23,13 @@ export const metadata: Metadata = {
     siteName: "Yusuf Bektas",
     title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
-    images: [{ url: "/avatar.png", width: 512, height: 512, alt: "Yusuf Bektas" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Yusuf Bektas, senior Unity / C# developer" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Yusuf Bektas | Senior Unity / C# Developer",
     description,
-    images: ["/avatar.png"],
+    images: ["/og.png"],
   },
 };
 
@@ -42,10 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={garamond.variable}>
       <body
-        className={`${outfit.variable} ${geistMono.variable} antialiased bg-[#07070b] text-slate-100 font-sans`}
+        className="antialiased bg-vellum text-ink font-sans"
       >
+        <EmblemDefs />
         {children}
         <Analytics />
       </body>

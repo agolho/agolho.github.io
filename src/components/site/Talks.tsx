@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { pillSecondary } from "./ui";
+import { primary } from "./ui";
 
-// A content-width card with the HIT Games Conference 2023 stage photo as its own background, dimmed on the left
-// where the text sits so the speaker stays visible on the right.
+// The HIT Games Conference 2023 stage photo beside the talks, as a plate in a book.
 const TALKS = [
     {
         title: "Make your games stand out: the magic of AI in game development",
-        meta: "HIT Games Conference, Istanbul · April 2023 · speaker and stage moderator",
+        meta: "HIT Games Conference, Istanbul, April 2023, speaker and stage moderator",
         watch: "https://www.youtube.com/watch?v=a7IjUQX7YJY",
     },
     {
@@ -17,30 +16,27 @@ const TALKS = [
 
 export default function Talks() {
     return (
-        <article id="talks" aria-labelledby="talks-title" className="relative isolate overflow-hidden rounded-2xl border border-white/10 scroll-mt-24">
-            <Image
-                src="/talks/hgc-2023-stage.jpg"
-                alt="Yusuf Bektas on stage at HIT Games Conference 2023, in front of the slide “Make your games stand out”"
-                fill
-                loading="lazy"
-                sizes="(min-width: 1152px) 1104px, 100vw"
-                className="-z-20 object-cover object-[55%_30%] md:object-[62%_35%]"
-            />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/[0.82] md:bg-transparent md:bg-[linear-gradient(90deg,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.9)_42%,rgba(0,0,0,0.45)_62%,rgba(0,0,0,0.2)_100%)]" />
-
-            <div className="p-6 md:p-10 md:py-14 max-w-xl">
-                <p className="font-mono text-xs uppercase tracking-widest text-cyan-300/80">Talks</p>
-                <h3 id="talks-title" className="mt-2 text-2xl md:text-3xl font-black tracking-tight">On stage</h3>
-                <ul className="mt-6 space-y-7">
+        <article id="talks" aria-labelledby="talks-title" className="grid md:grid-cols-[1.25fr_1fr] gap-x-14 gap-y-8 items-center border-t border-ink pt-8 scroll-mt-20">
+            <div className="border border-ink p-1.5 md:p-2">
+                <div className="relative aspect-[16/10]">
+                    <Image
+                        src="/talks/hgc-2023-stage.jpg"
+                        alt="Yusuf Bektas on stage at HIT Games Conference 2023, in front of the slide “Make your games stand out”"
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 768px) 600px, 100vw"
+                        className="object-cover object-[62%_35%]"
+                    />
+                </div>
+            </div>
+            <div>
+                <h3 id="talks-title" className="text-3xl md:text-4xl font-medium tracking-tight">On stage</h3>
+                <ul className="mt-5 space-y-6">
                     {TALKS.map((t) => (
                         <li key={t.title}>
-                            <h4 className="text-lg md:text-xl font-bold leading-snug">{t.title}</h4>
-                            <p className="mt-1.5 text-sm text-slate-300">{t.meta}</p>
-                            {t.watch && (
-                                <a href={t.watch} target="_blank" rel="noopener noreferrer" className={`${pillSecondary} mt-4 bg-black/40 backdrop-blur-sm`}>
-                                    ▶ Watch the talk ↗
-                                </a>
-                            )}
+                            <h4 className="text-xl font-semibold leading-snug">{t.title}</h4>
+                            <p className="mt-1 italic text-faded">{t.meta}</p>
+                            {t.watch && <a href={t.watch} target="_blank" rel="noopener noreferrer" className={`${primary} mt-4`}>Watch the talk</a>}
                         </li>
                     ))}
                 </ul>

@@ -9,7 +9,7 @@ import Contact from "@/components/site/Contact";
 // On Off Games with the showreel), a compact timeline, side projects and contact.
 export default function Home() {
   return (
-    <main className="w-full min-h-screen overflow-x-hidden">
+    <main className="w-full min-h-screen overflow-x-clip">
       <Nav />
       <Hero />
       <Work />

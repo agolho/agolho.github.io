@@ -1,4 +1,4 @@
-import { Card, GitHubPill, Section, Tags, pillSmPrimary } from "./ui";
+import { GitHubLink, Rubric, Section, Tags, primary, textLink } from "./ui";
 import RecallLab from "./RecallLab";
 
 type Case = {
@@ -19,7 +19,7 @@ type Case = {
 const CASES: Case[] = [
     {
         id: "recall",
-        when: "2024 – now · Dreidel Interactive",
+        when: "Dreidel Interactive, 2024 to now",
         title: "Game recall for regulated slots",
         problem:
             "Dreidel builds its slot cabinets, hardware and software in house, and the trade press calls it Mexico's leading land-based slot machine provider; many of its titles are also licensed in the USA. Regulated real-money slots must let operators and regulators review any past round exactly as it happened. The old recall was static screens of text and simple slot diagrams, so it was hard to tell what had happened once bonuses and features were involved.",
@@ -33,7 +33,7 @@ const CASES: Case[] = [
     },
     {
         id: "tooling",
-        when: "Open source · .NET 10 · Blazor",
+        when: "Open source, .NET 10 and Blazor",
         title: "CaseForge: test cases for slot maths",
         problem:
             "Before a slot goes to the test lab, QA forces exact outcomes to check the maths: stop the reels here, trigger the bonus, award 12 free spins. Writing those cases by hand in XML is slow and error-prone, and a hand-built form breaks every time the maths team adds a field.",
@@ -50,19 +50,17 @@ const CASES: Case[] = [
 // The technical article that goes with Recall Lab. It names no employer.
 function Writing() {
     return (
-        <Card className="p-6 md:p-8">
-            <article id="writing" aria-labelledby="case-writing" className="scroll-mt-24 flex flex-wrap items-center justify-between gap-6">
-                <div className="max-w-2xl">
-                    <p className="font-mono text-xs uppercase tracking-widest text-slate-500">Writing · DEV Community · December 2026</p>
-                    <h3 id="case-writing" className="mt-2 text-2xl md:text-3xl font-black tracking-tight">Game recall is a data problem, not a video problem</h3>
-                    <p className="mt-3 text-slate-300 leading-relaxed">
-                        Why a recall should replay the round from its stored record instead of recording the screen, how to prove
-                        the replay can&apos;t drift, and what a production recall adds on top: the companion article to Recall Lab.
-                    </p>
-                </div>
-                <a href={ARTICLE} target="_blank" rel="noopener noreferrer" className={pillSmPrimary}>Read the article ↗</a>
-            </article>
-        </Card>
+        <article id="writing" aria-labelledby="case-writing" className="scroll-mt-20 border-t border-ink pt-8 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+                <Rubric>Writing, DEV Community, December 2026</Rubric>
+                <h3 id="case-writing" className="mt-1 text-3xl md:text-4xl font-medium tracking-tight leading-tight">Game recall is a data problem, not a video problem</h3>
+                <p className="mt-3 leading-relaxed">
+                    Why a recall should replay the round from its stored record instead of recording the screen, how to prove
+                    the replay can&apos;t drift, and what a production recall adds on top: the companion article to Recall Lab.
+                </p>
+            </div>
+            <a href={ARTICLE} target="_blank" rel="noopener noreferrer" className={primary}>Read the article</a>
+        </article>
     );
 }
 
@@ -77,47 +75,41 @@ const ROWS: { k: keyof Pick<Case, "problem" | "role" | "tools" | "outcome">; lab
 
 export default function Work() {
     return (
-        <Section id="work" label="Selected work" title="What I've built" aside="Recall, audit and test tooling">
-            <div className="space-y-6">
+        <Section id="work" title="What I've built" aside="Recall, audit and test tooling" seed={1524}>
+            <div className="space-y-16">
                 {CASES.map((c) => (
-                    <div key={c.id} id={c.id} className="space-y-6 scroll-mt-24">
-                    <Card className="p-6 md:p-8">
-                        <article aria-labelledby={`case-${c.id}`}>
-                            <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div key={c.id} id={c.id} className="space-y-16 scroll-mt-20">
+                        <article aria-labelledby={`case-${c.id}`} className="border-t border-ink pt-8">
+                            <div className="flex flex-wrap items-end justify-between gap-4">
                                 <div>
-                                    <p className="font-mono text-xs uppercase tracking-widest text-slate-500">{c.when}</p>
-                                    <h3 id={`case-${c.id}`} className="mt-2 text-2xl md:text-3xl font-black tracking-tight">{c.title}</h3>
+                                    <Rubric>{c.when}</Rubric>
+                                    <h3 id={`case-${c.id}`} className="mt-1 text-3xl md:text-4xl font-medium tracking-tight leading-tight">{c.title}</h3>
                                 </div>
-                                {c.repo && (
-                                    <div className="flex flex-wrap gap-2">
-                                        <GitHubPill href={c.repo} />
-                                    </div>
-                                )}
+                                {c.repo && <GitHubLink href={c.repo} />}
                             </div>
-                            <dl className="mt-6 grid md:grid-cols-2 gap-x-10 gap-y-5">
+                            <dl className="mt-8 md:columns-2 gap-x-14">
                                 {ROWS.map((r) => (
-                                    <div key={r.k}>
-                                        <dt className="font-mono text-xs uppercase tracking-widest text-cyan-300/80">{r.label}</dt>
-                                        <dd className="mt-1.5 text-slate-300 leading-relaxed">{c[r.k]}</dd>
+                                    <div key={r.k} className="break-inside-avoid mb-7">
+                                        <dt className="italic text-xl text-vermilion">{r.label}</dt>
+                                        <dd className="mt-1 leading-relaxed">{c[r.k]}</dd>
                                     </div>
                                 ))}
                             </dl>
-                            {c.note && <p className="mt-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-5">{c.note}</p>}
+                            {c.note && <p className="mt-7 text-faded leading-relaxed max-w-4xl">{c.note}</p>}
                             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                                 <Tags items={c.tags} />
                                 {c.link && (
                                     <a
                                         href={c.link.href}
                                         {...(c.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                                        className="text-sm font-semibold text-cyan-300 hover:underline"
+                                        className={textLink}
                                     >
                                         {c.link.label}
                                     </a>
                                 )}
                             </div>
                         </article>
-                    </Card>
-                    {c.id === "recall" && <RecallLab />}
+                        {c.id === "recall" && <RecallLab />}
                     </div>
                 ))}
                 <Writing />
