@@ -32,7 +32,7 @@ npm run lint
 | Case studies (recall, Recall Lab, CaseForge, writing) | `src/components/site/Work.tsx`, `RecallLab.tsx` |
 | Timeline, skills, education, talks | `src/components/site/Experience.tsx`, `Talks.tsx` |
 | Emblem, staves and notes | `src/components/site/notation.tsx`, `emblemPath.ts` |
-| Seeded tune in the hero | `src/components/site/Score.tsx`, `tune.ts` |
+| Seeded notes on the decorative staves | `src/components/site/tune.ts` |
 | Colours and type | `src/app/globals.css` |
 | Side projects | `src/components/site/SideProjects.tsx` |
 | Early-work archive page | `src/app/showreel/page.tsx` |
@@ -48,6 +48,7 @@ The site is set like a printed Renaissance score. The emblem stands where a clef
 - **Vellum** `#efeadf` ground, **ink** `#17130e` text, **vermilion** `#c02c17` for staves and rubrics (small italic headings), **lapis** `#1f3b94` for links, initials and full-width fields.
 - One family, EB Garamond, in roman and italic. No monospace, capitals or pills.
 - Notes are mensural (diamonds and breves). A staff always carries something: a tune, the steps of a process, or a section opening.
+- Dark media sits in `.stepped-frame`, which steps from vellum to black so it doesn't punch a hole in the page.
 - Decorative staves are written by `writeTune(seed)`, so they are the same on every load.
 
 ## Deploy

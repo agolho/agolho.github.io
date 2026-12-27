@@ -98,7 +98,7 @@ export default function RecallWindow() {
 
     return (
         <div>
-            <div className="border border-ink p-1.5 md:p-2">
+            <div className="stepped-frame">
                 <div className="relative aspect-[9/16] sm:aspect-video bg-black">
                     {wide === null ? (
                         <picture>
@@ -112,7 +112,7 @@ export default function RecallWindow() {
                             aria-label="Recall Lab: a round is played, replayed from its record, verified, then tampered with and caught"
                             className="absolute inset-0 w-full h-full object-cover" />
                     )}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-black/25 transition-colors">
+                    <div className="melt absolute inset-0 flex items-center justify-center">
                         <button type="button" data-track="recall-lab-play" onClick={() => setOpen(true)}
                             className="inline-flex items-center gap-2 min-h-12 px-6 py-2.5 bg-vellum text-ink text-lg font-semibold hover:bg-lapis hover:text-vellum transition-colors">
                             Play it <span className="font-normal italic">(15 MB)</span>

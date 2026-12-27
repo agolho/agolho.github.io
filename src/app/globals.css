@@ -28,6 +28,33 @@ body {
   color: var(--color-vellum);
 }
 
+/* The Recall Lab window is dark and the page is light, so its frame steps down from vellum to black,
+   like nested mouldings, and the picture's own edge melts into the last step. */
+.stepped-frame {
+  --s: 4px;
+  padding: calc(var(--s) * 9);
+  background: #060504;
+  box-shadow:
+    inset 0 0 0 calc(var(--s) * 1) #ddd5c5,
+    inset 0 0 0 calc(var(--s) * 2) #c5baa6,
+    inset 0 0 0 calc(var(--s) * 3) #a89b85,
+    inset 0 0 0 calc(var(--s) * 4) #887b66,
+    inset 0 0 0 calc(var(--s) * 5) #685c4a,
+    inset 0 0 0 calc(var(--s) * 6) #493f32,
+    inset 0 0 0 calc(var(--s) * 7) #2e271e,
+    inset 0 0 0 calc(var(--s) * 8) #18130e;
+}
+
+.melt {
+  box-shadow: inset 0 0 calc(var(--s) * 6) var(--s) #060504;
+}
+
+@media (min-width: 768px) {
+  .stepped-frame {
+    --s: 9px;
+  }
+}
+
 /* Keyboard focus ring */
 :focus-visible {
   outline: 2px solid var(--color-vermilion);

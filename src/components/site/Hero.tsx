@@ -1,12 +1,16 @@
+import { EmblemStaff } from "./notation";
 import { GitHubLink, primary, secondary } from "./ui";
 import RecallWindow from "./RecallWindow";
-import Score from "./Score";
 
 export default function Hero() {
     return (
         <section id="top" className="w-full pt-6 md:pt-8 pb-10">
-            <Score />
-            <div className="max-w-6xl mx-auto px-6 pt-10 md:pt-12">
+            <div className="max-w-6xl mx-auto px-6">
+                <svg viewBox="-601 -560 1202 1120" className="block h-[190px] md:h-[280px] mx-auto overflow-visible [--emblem:var(--color-ink)]" aria-hidden="true">
+                    <EmblemStaff />
+                </svg>
+            </div>
+            <div className="max-w-6xl mx-auto px-6 pt-8 md:pt-10">
                 <div className="grid lg:grid-cols-[1.45fr_1fr] gap-x-14 gap-y-6 items-end">
                     <div>
                         <div className="flex items-center gap-3">
