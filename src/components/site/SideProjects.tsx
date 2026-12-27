@@ -5,7 +5,7 @@ const ITEMS = [
     { name: "WebGL games portal", what: "Six Unity WebGL games behind a Solana wallet sign-in, with a Firebase leaderboard. Retired; source public.", tech: "Next.js, Unity WebGL", href: "https://github.com/agolho/webgl-games-portal", cta: "Source" },
     { name: "Word Tiles", what: "Unity word puzzle with mahjong-style tile blocking, undo and scoring.", tech: "Unity, C#", href: "https://github.com/agolho/word-tiles-unity", cta: "Source" },
     { name: "ClaudeBeacon", what: "Makes sure you notice when Claude Code is waiting on your permission.", tech: "Python", href: "https://github.com/agolho/ClaudeBeacon", cta: "Source" },
-    { name: "Nexus Legacy helper", what: "Firefox extension that simulates a colony economy to suggest the best next build.", tech: "JavaScript", href: "https://github.com/agolho/NexusLegacyFirefoxExtension", cta: "Source" },
+    { name: "ETM", what: "Multiplayer truck company manager in the browser, played on a real road map. Designed, directed and tested by me, built with Claude Code.", tech: "TypeScript, React, three.js", href: "https://etm.agolho.workers.dev", cta: "Play" },
     { name: "Free-Tuner", what: "An instrument tuner with real-time pitch detection. No ads, no bloat.", tech: "React, Web Audio", href: "https://free-tuner.vercel.app", cta: "Open" },
 ];
 
